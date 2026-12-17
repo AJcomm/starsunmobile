@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>별해모바일 | 12/17 성성점 시세표</title>
+<style>
+  :root {
+    --bg: #10213b;
+    --surface: #203754;
+    --surface-soft: rgba(32, 55, 84, 0.55);
+    --gold: #f4dc62;
+    --gold-muted: rgba(244, 220, 98, 0.81);
+    --gold-border: rgba(244, 220, 98, 0.376);
+    --gold-glow: rgba(244, 220, 98, 0.25);
+    --white: #f7f9fc;
+    --slate-border: #8393aa;
+    --muted: #b8c7dc;
+    --hot: #ff7b7b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+
+  /* Full-screen Stages (Exact Byeolhae Style) */
+  .stage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: var(--bg);
+  }
+  .stage-inner {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    animation: fadeIn .45s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold-muted);
+    border: 1px solid var(--gold-border);
+    border-radius: 25px;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+  }
+  .hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 13px;
+    text-align: left;
+  }
+  .hero-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .hero-row .headline {
+    font-size: 22px;
+    letter-spacing: -0.6px;
+    line-height: 1.25;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .hero-row .headline strong {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 29px;
+    font-weight: 850;
+    letter-spacing: -1px;
+  }
+  .hero-notice {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 850;
+    color: #ff5c5c;
+    letter-spacing: -0.7px;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-align: center;
+    animation: noticeFlash 1.4s ease-in-out infinite;
+  }
+  .hero-subnotice {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    font-weight: 750;
+    color: var(--gold);
+    letter-spacing: -0.4px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .hero-kicker {
+    margin: 0 0 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold-muted);
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  @keyframes noticeFlash {
+    0%, 100% { color: #ff5c5c; text-shadow: 0 0 8px rgba(255, 92, 92, 0.55); opacity: 1; }
+    50% { color: #ffd4d4; text-shadow: 0 0 14px rgba(255, 92, 92, 0.95); opacity: 0.78; }
+  }
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hero-avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 16px;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+  .btn-review {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 6px 7px;
+    background: var(--surface);
+    color: var(--gold);
+    font-size: 10.5px;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    animation: reviewPulse 1.8s ease-in-out infinite;
+  }
+  .btn-review::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 45%;
+    height: 140%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: reviewFlash 2.2s ease-in-out infinite;
+  }
+  @keyframes reviewFlash {
+    0%, 55% { left: -60%; }
+    100% { left: 130%; }
+  }
+  @keyframes reviewPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(244, 220, 98, 0.45); }
+    50% { box-shadow: 0 0 14px 3px rgba(244, 220, 98, 0.75); }
+  }
+  .click-badge {
+    display: inline-block;
+    background: #ff4d4f;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 6px;
+    margin-left: 4px;
+    vertical-align: 1px;
+    animation: clickBlink 1s ease-in-out infinite;
+  }
+  @keyframes clickBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.65; transform: scale(0.95); }
+  }
+  .btn-review:active { opacity: 0.9; }
+  .headline {
+    font-size: 30px;
+    font-weight: 650;
+    letter-spacing: -0.7px;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    color: var(--gold);
+  }
+  .headline strong { font-weight: 800; }
+  .subcopy {
+    font-size: 15px;
+    color: var(--white);
+    margin: 0 0 24px;
+    opacity: 0.9;
+  }
+  .subcopy strong { color: var(--gold); font-weight: 750; }
+
+  /* Visitor Count Box */
+  .visitor-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--surface-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--white);
+  }
+  .visitor-box strong { color: var(--gold); font-weight: 750; }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+    flex-shrink: 0;
+  }
+  .live-tag {
+    color: #ff4d4f;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    margin-right: 2px;
+  }
+
+  /* Owner & Store Photo Strip (intro) */
+  .store-strip-wrap {
+    margin: 0 0 12px;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+  .store-track {
+    display: flex;
+    gap: 8px;
+    width: max-content;
+    animation: reviewMarquee 80s linear infinite;
+  }
+  .store-track:hover, .store-track:active, .store-track.is-paused {
+    animation-play-state: paused;
+  }
+  .store-slide {
+    flex: 0 0 auto;
+    height: 118px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gold-border);
+    background: var(--surface);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .store-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .store-slide.slide-avatar { width: 108px; }
+  .store-slide.slide-avatar img { object-position: center top; }
+  .store-slide.slide-store { width: 150px; }
+
+  /* Live Ticker */
+  .feed-wrap {
+    background: var(--surface-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: 20px;
+    padding: 12px 14px;
+    margin: 0 0 12px;
+    text-align: left;
+  }
+  .feed-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--gold-muted);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .feed-window {
+    height: 176px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  }
+  .feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: scrollUp 34s linear infinite;
+  }
+  @keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+  .feed-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    padding: 2px 0;
+  }
+  .feed-row span { color: var(--white); font-weight: 600; }
+  .feed-row small { color: var(--gold); font-size: 13px; font-weight: 650; }
+
+  .btn-gold {
+    width: 100%;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 15px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-gold:active { opacity: 0.9; }
+
+  /* Question Cards (Exact Byeolhae Radio Cards) */
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .choice-btn {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--slate-border);
+    border-radius: 20px;
+    padding: 18px 20px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s ease;
+  }
+  .choice-btn:hover, .choice-btn:active {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px var(--gold-glow);
+  }
+  .choice-title {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .choice-desc {
+    display: block;
+    font-size: 13px;
+    color: var(--white);
+    opacity: 0.85;
+    margin-top: 3px;
+  }
+
+  /* Loading */
+  .loader-ring {
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--gold-border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bar-track {
+    width: 240px;
+    height: 4px;
+    background: var(--surface);
+    border-radius: 999px;
+    margin: 22px auto 0;
+    overflow: hidden;
+  }
+  .bar-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 1.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Main Table View */
+  #main-view {
+    min-height: 100vh;
+    background: var(--bg);
+    padding-bottom: 96px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+  .header {
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--gold-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-brand-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .header-address {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: -0.2px;
+  }
+  .header-brand { font-size: 17px; font-weight: 750; color: var(--gold); }
+  .header-pill {
+    font-size: 12px;
+    color: var(--gold);
+    border: 1px solid var(--gold-border);
+    border-radius: 25px;
+    padding: 4px 12px;
+  }
+
+  /* Review Story Marquee */
+  .review-strip-wrap {
+    margin: 14px 0 4px;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+  .review-strip-label {
+    font-size: 11px; font-weight: 700; color: var(--gold-muted);
+    margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .review-strip-label a {
+    color: var(--gold); text-decoration: none; font-weight: 700;
+  }
+  .review-track {
+    display: flex; gap: 10px; width: max-content;
+    animation: reviewMarquee 150s linear infinite;
+  }
+  .review-track:hover, .review-track:active {
+    animation-play-state: paused;
+  }
+  .review-slide {
+    flex: 0 0 auto; width: 96px; height: 152px; border-radius: 12px;
+    overflow: hidden; border: 1px solid var(--gold-border);
+    background: var(--surface); display: block;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .review-slide img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  @keyframes reviewMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .intro-block { padding: 16px 0 14px; text-align: center; }
+  .intro-block h1 { font-size: 24px; font-weight: 750; margin: 0 0 6px; color: var(--gold); letter-spacing: -0.5px; }
+  .intro-block p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* Controls */
+  .flash-guide {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 4px 0 0;
+    animation: guideFlash 1.5s ease-in-out infinite;
+  }
+  .flash-guide .red-click {
+    color: #ff4d4f;
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @keyframes guideFlash {
+    0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(244, 220, 98, 0.45); }
+    50% { opacity: 0.72; text-shadow: 0 0 14px rgba(244, 220, 98, 0.85); }
+  }
+  .controls { padding: 8px 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .seg-btn {
+    border: 1px solid var(--slate-border);
+    background: var(--surface);
+    padding: 10px 4px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--white);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg-btn.active {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+  }
+
+  .sub-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .carrier-row { display: flex; gap: 6px; }
+  .c-link {
+    background: transparent;
+    border: 1px solid var(--gold-border);
+    border-radius: 25px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .c-link.active {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  .addon-link {
+    background: transparent;
+    border: 1px solid var(--slate-border);
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 5px 12px;
+    font-family: inherit;
+  }
+  .addon-link.on {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Table */
+  .table-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { padding: 10px 3px; text-align: center; border-bottom: 1px solid rgba(244, 220, 98, 0.14); }
+  thead th { font-size: 12px; font-weight: 700; color: var(--gold); background: rgba(16, 33, 59, 0.6); }
+  .th-model { width: 30%; text-align: left; padding-left: 12px; color: var(--gold-muted); }
+  .subhead th { font-size: 9.5px; font-weight: 600; letter-spacing: -0.6px; white-space: nowrap; color: var(--muted); padding: 5px 1px 8px; border-bottom: 1px solid var(--gold-border); }
+  thead th.col-SK { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
+  thead th.col-KT { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+  thead th.col-LG { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
+  .subhead th.col-SK { background: rgba(59, 130, 246, 0.16); color: #bfdbfe; }
+  .subhead th.col-KT { background: rgba(239, 68, 68, 0.14); color: #fecaca; }
+  .subhead th.col-LG { background: rgba(236, 72, 153, 0.14); color: #fbcfe8; }
+  td.col-SK { background: rgba(59, 130, 246, 0.10); }
+  td.col-KT { background: rgba(239, 68, 68, 0.09); }
+  td.col-LG { background: rgba(236, 72, 153, 0.09); }
+  .cat-row td {
+    text-align: left;
+    padding: 10px 12px 6px;
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--gold);
+    background: rgba(244, 220, 98, 0.06);
+  }
+  .model-cell { text-align: left; padding-left: 12px; }
+  .m-name { font-size: 13px; font-weight: 650; color: var(--white); display: block; word-break: keep-all; }
+  .m-sub { font-size: 11px; color: var(--muted); }
+  .p-cell { cursor: pointer; transition: background .12s; }
+  .p-cell:hover { background: rgba(244, 220, 98, 0.12); }
+  .p-val { font-size: 15px; font-weight: 700; color: var(--white); display: block; line-height: 1.2; }
+  .p-val.hot { color: var(--gold); font-weight: 850; }
+  .p-val.good70 { font-size: 15.5px; font-weight: 800; color: var(--gold); }
+  .p-val.hot70 { font-size: 17px; font-weight: 850; color: #ff4d4f; }
+  .p-val.na { color: rgba(184, 199, 220, 0.35); font-size: 11px; font-weight: 500; }
+  .hot-badge {
+    display: inline-block;
+    font-size: 8.5px;
+    font-weight: 900;
+    color: #ff4d4f;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    margin-bottom: 1px;
+    animation: hotFlash 1.1s ease-in-out infinite;
+  }
+  .good-badge {
+    display: inline-block;
+    font-size: 8.5px;
+    font-weight: 900;
+    color: #34d399;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    margin-bottom: 1px;
+  }
+  @keyframes hotFlash {
+    0%, 100% { color: #ff4d4f; text-shadow: 0 0 6px rgba(255, 77, 79, 0.8); opacity: 1; }
+    50% { color: #ffb3b3; text-shadow: 0 0 12px rgba(255, 77, 79, 1); opacity: 0.65; }
+  }
+
+  .footnote {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+    padding: 0 4px;
+  }
+
+  /* Bottom Bar (Exact Byeolhae Buttons) */
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(16, 33, 59, 0.95); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--gold-border); padding: 10px 16px;
+  }
+  .bottom-inner {
+    max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .btn-cta {
+    border-radius: 20px; padding: 12px 8px; font-size: 14px; font-weight: 650;
+    cursor: pointer; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; font-family: inherit;
+  }
+  .btn-kakao { background: var(--gold); color: var(--bg); border: 1px solid var(--gold); }
+  .btn-call { background: var(--surface); color: var(--white); border: 1px solid var(--slate-border); }
+  .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold-border); }
+
+  /* Byeolhae Detail Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60; background: rgba(7, 15, 29, 0.78);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+    background: var(--bg); border: 1px solid var(--gold-border);
+    border-radius: 24px 24px 0 0; padding: 24px 20px 28px;
+  }
+  @media (min-width: 600px) { .modal-backdrop { align-items: center; } .modal { border-radius: 24px; } }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .close-btn { background: var(--surface); border: 1px solid var(--slate-border); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; color: var(--white); cursor: pointer; }
+
+  .byeolhae-hero { text-align: center; padding: 4px 0 18px; }
+  .bh-model { font-size: 22px; font-weight: 750; color: var(--gold); margin: 0 0 4px; }
+  .bh-meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .bh-circle {
+    width: 164px; height: 164px; margin: 0 auto 8px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244, 220, 98, 0.16) 0%, rgba(16, 33, 59, 0.9) 75%);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 36px var(--gold-glow);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .bh-circle small { font-size: 11px; color: var(--muted); }
+  .bh-circle strong { font-size: 34px; font-weight: 850; color: var(--gold); letter-spacing: -1px; }
+  .bh-circle span { font-size: 11px; color: var(--white); opacity: 0.9; }
+
+  .dl-box {
+    border-top: 1px solid var(--gold-border);
+    border-bottom: 1px solid var(--gold-border);
+    padding: 12px 0;
+    margin: 14px 0;
+  }
+  .dl-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; color: var(--gold-muted); }
+  .dl-row span:last-child { font-weight: 700; color: var(--white); }
+  .dl-row.total span:last-child { font-size: 16px; font-weight: 800; color: var(--gold); }
+
+  .addon-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--slate-border);
+    margin-bottom: 8px; font-size: 13px; color: var(--white); cursor: pointer;
+  }
+  .addon-row input { accent-color: var(--gold); width: 16px; height: 16px; margin-right: 8px; }
+
+  .form-group { margin-bottom: 12px; text-align: left; }
+  .form-group label { display: block; font-size: 12px; font-weight: 650; color: var(--gold-muted); margin-bottom: 5px; }
+  .form-group input {
+    width: 100%; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--slate-border); background: var(--surface); color: var(--white); font-size: 14px; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Intro -->
+<section id="step-intro" class="stage">
+  <div class="stage-inner">
+    <p class="hero-kicker">성성동 입주민이 운영하는 믿을 수 있는 휴대폰 매장</p>
+    <div class="hero-row">
+      <div class="hero-left">
+        <h1 class="headline">안녕하세요,<br><strong>별해모바일입니다</strong></h1>
+        <p class="hero-notice">시세표 외 다른 조건은 절대 없습니다!</p>
+        <p class="hero-subnotice">매장에 사람이 많은 이유는 항상 있습니다!</p>
+      </div>
+      <div class="hero-right">
+        <img src="avatar.jpg" alt="별해모바일" class="hero-avatar">
+        <a class="btn-review" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank">실시간 후기 확인<span class="click-badge">CLICK!</span></a>
+      </div>
+    </div>
+    <div class="visitor-box">
+      <span class="live-dot"></span>
+      <span class="live-tag">LIVE</span>
+      <span>현재 사이트 접속 고객님은 <strong id="live-visitor-count">56명</strong>입니다!</span>
+    </div>
+
+    <div class="store-strip-wrap" aria-label="별해모바일 사장님과 매장 사진">
+      <div class="store-track" id="store-track">
+        <div class="store-slide slide-store"><img src="./store_1.jpg?v=4" alt="별해모바일 매장 사진 1"></div>
+        <div class="store-slide slide-store"><img src="./store_2.jpg?v=4" alt="별해모바일 매장 사진 2"></div>
+        <div class="store-slide slide-store"><img src="./store_3.jpg?v=4" alt="별해모바일 매장 사진 3"></div>
+        <div class="store-slide slide-store"><img src="./store_4.jpg?v=4" alt="별해모바일 매장 사진 4"></div>
+        <div class="store-slide slide-store"><img src="./store_5.jpg?v=4" alt="별해모바일 매장 사진 5"></div>
+        <div class="store-slide slide-store"><img src="./store_6.jpg?v=4" alt="별해모바일 매장 사진 6"></div>
+        <div class="store-slide slide-store"><img src="./store_7.jpg?v=4" alt="별해모바일 매장 사진 7"></div>
+        <div class="store-slide slide-store"><img src="./store_8.jpg?v=4" alt="별해모바일 매장 사진 8"></div>
+        <div class="store-slide slide-store"><img src="./store_9.jpg?v=4" alt="별해모바일 매장 사진 9"></div>
+        <div class="store-slide slide-store"><img src="./store_10.jpg?v=4" alt="별해모바일 매장 사진 10"></div>
+        <div class="store-slide slide-store"><img src="./store_11.jpg?v=4" alt="별해모바일 매장 사진 11"></div>
+        <div class="store-slide slide-store"><img src="./store_12.jpg?v=4" alt="별해모바일 매장 사진 12"></div>
+        <div class="store-slide slide-store"><img src="./store_13.jpg?v=4" alt="별해모바일 매장 사진 13"></div>
+        <div class="store-slide slide-store"><img src="./store_14.jpg?v=4" alt="별해모바일 매장 사진 14"></div>
+        <div class="store-slide slide-store"><img src="./store_15.jpg?v=4" alt="별해모바일 매장 사진 15"></div>
+        <div class="store-slide slide-store"><img src="./store_16.jpg?v=4" alt="별해모바일 매장 사진 16"></div>
+        <div class="store-slide slide-store"><img src="./store_17.jpg?v=4" alt="별해모바일 매장 사진 17"></div>
+        <div class="store-slide slide-store"><img src="./store_18.jpg?v=4" alt="별해모바일 매장 사진 18"></div>
+        <div class="store-slide slide-store"><img src="./store_19.jpg?v=4" alt="별해모바일 매장 사진 19"></div>
+        <div class="store-slide slide-store"><img src="./store_20.jpg?v=4" alt="별해모바일 매장 사진 20"></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_1.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_2.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_3.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_4.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_5.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_6.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_7.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_8.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_9.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_10.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_11.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_12.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_13.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_14.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_15.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_16.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_17.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_18.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_19.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_20.jpg?v=4" alt=""></div>
+      </div>
+    </div>
+
+    <div class="feed-wrap">
+      <div class="feed-label"><span>2026년 12월 개통 고객님 보여드려요!</span></div>
+      <div class="feed-window"><div class="feed-list" id="ticker-list"></div></div>
+    </div>
+
+    <button class="btn-gold" onclick="openMainDirect()">실시간 시세표 확인하기</button>
+  </div>
+</section>
+
+<!-- 2. Monthly Fee Question -->
+<section id="step-question" class="stage hidden">
+  <div class="stage-inner">
+    <div class="eyebrow">맞춤 시세표</div>
+    <h1 class="headline">한 달 통신요금은<br><strong>어느 정도</strong> 사용하시나요?</h1>
+    <p class="subcopy">선택하신 실사용 요금으로 시세표를 바로 보여드려요.</p>
+
+    <div class="choice-list">
+      <button class="choice-btn" onclick="selectFeeAndLoad('low')">
+        <span class="choice-title">월 5~6만 원대</span>
+        <span class="choice-desc">실속 있게 쓰는 가성비 요금제</span>
+      </button>
+      <button class="choice-btn" onclick="selectFeeAndLoad('mid')">
+        <span class="choice-title">월 8~9만 원대</span>
+        <span class="choice-desc">데이터 넉넉하게 쓰는 표준 요금제</span>
+      </button>
+      <button class="choice-btn" onclick="selectFeeAndLoad('high')">
+        <span class="choice-title">월 10~11만 원대</span>
+        <span class="choice-desc">완전 무제한 · 매장 지원금 최대 적용</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 2-Second Loading -->
+<section id="step-loading" class="stage hidden">
+  <div class="stage-inner">
+    <div class="loader-ring"></div>
+    <h2 class="headline" style="font-size: 24px;">말씀해주신 실사용 요금으로<br><strong>시세표 생성중입니다!</strong></h2>
+    <p class="subcopy" id="loading-sub" style="margin-bottom: 0;"></p>
+    <div class="bar-track"><div class="bar-fill" id="progress-fill"></div></div>
+  </div>
+</section>
+
+<!-- 4. Main Price Table -->
+<div id="main-view" class="hidden">
+  <div class="wrap">
+    <header class="header">
+      <div class="header-brand-wrap">
+        <div class="header-brand">별해모바일 <span style="font-size:12.5px;font-weight:600;color:var(--gold-muted);">· 상호: 휴대폰성지</span></div>
+        <div class="header-address">📍 충청남도 천안시 성성8로 14-62 휴대폰성지</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        <a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000203576&YN=1" target="_blank" onclick="openCertFallback(event)" style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;border:1px solid var(--gold);background:rgba(244,220,98,0.14);color:var(--gold);font-size:11.5px;font-weight:750;text-decoration:none;white-space:nowrap;">🛡️ 판매점 사전승낙서 ↗</a>
+        <div class="header-pill" style="font-size:10.5px;padding:3px 9px;">12월 17일 성성점 시세</div>
+      </div>
+    </header>
+
+    <div class="review-strip-wrap" aria-label="실제 고객 후기 슬라이드">
+      <div class="review-strip-label">
+        <span>⭐️ 실제 개통 고객 후기</span>
+        <a href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank">더보기 ↗</a>
+      </div>
+      <div class="review-track">
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_1.jpg?v=4" alt="별해모바일 고객후기 1"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_2.jpg?v=4" alt="별해모바일 고객후기 2"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_3.jpg?v=4" alt="별해모바일 고객후기 3"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_4.jpg?v=4" alt="별해모바일 고객후기 4"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_5.jpg?v=4" alt="별해모바일 고객후기 5"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_6.jpg?v=4" alt="별해모바일 고객후기 6"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_7.jpg?v=4" alt="별해모바일 고객후기 7"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_8.jpg?v=4" alt="별해모바일 고객후기 8"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_9.jpg?v=4" alt="별해모바일 고객후기 9"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_10.jpg?v=4" alt="별해모바일 고객후기 10"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_11.jpg?v=4" alt="별해모바일 고객후기 11"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_12.jpg?v=4" alt="별해모바일 고객후기 12"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_13.jpg?v=4" alt="별해모바일 고객후기 13"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_14.jpg?v=4" alt="별해모바일 고객후기 14"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_15.jpg?v=4" alt="별해모바일 고객후기 15"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_16.jpg?v=4" alt="별해모바일 고객후기 16"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_17.jpg?v=4" alt="별해모바일 고객후기 17"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_18.jpg?v=4" alt="별해모바일 고객후기 18"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_19.jpg?v=4" alt="별해모바일 고객후기 19"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_20.jpg?v=4" alt="별해모바일 고객후기 20"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_21.jpg?v=4" alt="별해모바일 고객후기 21"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_22.jpg?v=4" alt="별해모바일 고객후기 22"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_23.jpg?v=4" alt="별해모바일 고객후기 23"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_24.jpg?v=4" alt="별해모바일 고객후기 24"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_25.jpg?v=4" alt="별해모바일 고객후기 25"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_26.jpg?v=4" alt="별해모바일 고객후기 26"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_27.jpg?v=4" alt="별해모바일 고객후기 27"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_28.jpg?v=4" alt="별해모바일 고객후기 28"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_29.jpg?v=4" alt="별해모바일 고객후기 29"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_30.jpg?v=4" alt="별해모바일 고객후기 30"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_31.jpg?v=4" alt="별해모바일 고객후기 31"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_32.jpg?v=4" alt="별해모바일 고객후기 32"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_33.jpg?v=4" alt="별해모바일 고객후기 33"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_34.jpg?v=4" alt="별해모바일 고객후기 34"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_35.jpg?v=4" alt="별해모바일 고객후기 35"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_36.jpg?v=4" alt="별해모바일 고객후기 36"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_37.jpg?v=4" alt="별해모바일 고객후기 37"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_38.jpg?v=4" alt="별해모바일 고객후기 38"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_39.jpg?v=4" alt="별해모바일 고객후기 39"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_40.jpg?v=4" alt="별해모바일 고객후기 40"></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_1.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_2.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_3.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_4.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_5.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_6.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_7.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_8.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_9.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_10.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_11.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_12.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_13.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_14.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_15.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_16.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_17.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_18.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_19.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_20.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_21.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_22.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_23.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_24.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_25.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_26.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_27.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_28.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_29.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_30.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_31.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_32.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_33.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_34.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_35.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_36.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_37.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_38.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_39.jpg?v=4" alt=""></a>
+        <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_40.jpg?v=4" alt=""></a>
+      </div>
+    </div>
+
+    <div class="intro-block">
+      <h1>천안 휴대폰성지 시세표</h1>
+      <p class="flash-guide">휴대폰 구매 상세조건은 숫자를 <span class="red-click">클릭</span>하시면 확인가능하십니다!</p>
+    </div>
+
+    <div class="controls">
+      <div class="sub-controls">
+        <div class="carrier-row">
+          <button class="c-link active" data-carrier="ALL">전체</button>
+          <button class="c-link" data-carrier="SK">SKT</button>
+          <button class="c-link" data-carrier="KT">KT</button>
+          <button class="c-link" data-carrier="LG">LG U+</button>
+        </div>
+        <button class="addon-link on" id="global-addon-btn">✔ 부가서비스 포함가</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th class="th-model" rowspan="2">기종</th>
+            <th class="col-SK" colspan="2">SKT <span id="plan-SK">109K</span></th>
+            <th class="col-KT" colspan="2">KT <span id="plan-KT">110K</span></th>
+            <th class="col-LG" colspan="2">LG U+ <span id="plan-LG">115K</span></th>
+          </tr>
+          <tr class="subhead">
+            <th class="col-SK">통신사이동</th><th class="col-SK">기기변경</th>
+            <th class="col-KT">통신사이동</th><th class="col-KT">기기변경</th>
+            <th class="col-LG">통신사이동</th><th class="col-LG">기기변경</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="footnote">
+      · 천안 성성동 별해모바일 (정식 상호: 휴대폰성지 · 사업자 626-13-02867 · 승낙번호 PRE0000203576)<br>
+      · 36개월 할부 · 중고폰 반납 · 제휴카드 · 상조 가입 조건 없음<br>
+      · 부가서비스는 선택사항이며 개통 후 중도 해지 시 위약금·지원금 환수 조건 없음
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <a class="btn-cta btn-kakao" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank">💬 카톡 문의</a>
+      <a class="btn-cta btn-call" href="tel:01047681677">📞 전화하기</a>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="detail-modal">
+  <div class="modal">
+    <div class="modal-top">
+      <span style="font-size: 13px; font-weight: 650; color: var(--gold-muted);">성성점 최저가</span>
+      <button class="close-btn" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="byeolhae-hero">
+      <h2 class="bh-model" id="d-title"></h2>
+      <div class="bh-meta" id="d-sub"></div>
+      <div class="bh-circle">
+        <small>최종 기기값</small>
+        <strong id="d-final-price"></strong>
+        <span id="d-final-desc"></span>
+      </div>
+    </div>
+    <div class="dl-box">
+      <div class="dl-row"><span>최초 출고가</span><span id="d-msrp"></span></div>
+      <div class="dl-row"><span>이통사 공통지원금 (요금제 기준)</span><span id="d-pub"></span></div>
+      <div class="dl-row"><span>판매점(매장) 추가지원금</span><span id="d-store"></span></div>
+      <div class="dl-row total"><span>최종 단말기 구매가</span><span id="d-net-device"></span></div>
+    </div>
+    <div class="dl-box">
+      <div class="dl-row"><span>선택 요금제 (6개월 유지)</span><span id="d-plan-fee"></span></div>
+      <div class="dl-row"><span>단말 보험 (<span id="d-ins-period"></span>)</span><span id="d-ins-fee"></span></div>
+      <div class="dl-row"><span>선택 부가서비스</span><span id="d-addon-fee"></span></div>
+      <div class="dl-row total"><span>처음 예상 월 요금</span><span id="d-total-monthly"></span></div>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <div style="font-size: 12px; font-weight: 650; color: var(--gold-muted); margin-bottom: 8px;">부가서비스 선택 (유지기간 및 미가입 시 차액)</div>
+      <div id="d-addon-list"></div>
+      <div style="font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 8px;">※ 부가서비스 가입은 선택사항이며, 개통 후 중도 해지 시 위약금이나 지원금 환수(반환) 조건은 일체 없습니다.</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 카톡 문의</a>
+      <a class="btn-gold" href="tel:01047681677" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;background:#1a2b49;color:var(--gold);border:1px solid var(--gold-border);">📞 전화하기</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const TICKERS = [
+  {
+    "who": "우*균 · 기변 · S26 7만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "박*환 · 기변 · S26 차비 10만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "임*운 · 기변 · 아이폰18프로 100만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "홍*호 · 번이 · 아이폰17 31만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "오*석 · 기변 · 아이폰17프로 74만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "권*정 · 기변 · Z폴드8 109만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "신*호 · 기변 · 아이폰18프로 100만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "서*현 · 번이 · S26 차비 24만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "임*훈 · 기변 · S26울트라 73만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "김*락 · 기변 · S26 7만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "서*정 · 기변 · S26 7만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "이*호 · 기변 · S26울트라 73만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "채*관 · 기변 · S26 7만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "이*석 · 기변 · Z플립8 54만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "이*진 · 기변 · 아이폰17 41만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "송*현 · 기변 · Z플립8 54만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "주*민 · 기변 · S26 7만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "양*후 · 기변 · S26울트라 73만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "윤*호 · 기변 · S26울트라 73만 원",
+    "status": "개통완료"
+  },
+  {
+    "who": "윤*진 · 기변 · Z플립8 54만 원",
+    "status": "개통완료"
+  }
+];
+const storeTrack = document.getElementById("store-track");
+if (storeTrack) {
+  const stripPause = () => storeTrack.classList.add("is-paused");
+  const stripResume = () => storeTrack.classList.remove("is-paused");
+  storeTrack.addEventListener("touchstart", stripPause, { passive: true });
+  storeTrack.addEventListener("touchend", stripResume, { passive: true });
+  storeTrack.addEventListener("touchcancel", stripResume, { passive: true });
+  storeTrack.addEventListener("mouseenter", stripPause);
+  storeTrack.addEventListener("mouseleave", stripResume);
+}
+const tickerEl = document.getElementById("ticker-list");
+[...TICKERS, ...TICKERS].forEach(item => {
+  const div = document.createElement("div");
+  div.className = "feed-row";
+  div.innerHTML = `<span>${item.who}</span><small>${item.status}</small>`;
+  tickerEl.appendChild(div);
+});
+
+function goStep(name) {
+  ["step-intro", "step-question", "step-loading", "main-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  if (name === "main") document.getElementById("main-view").classList.remove("hidden");
+  else document.getElementById("step-" + name).classList.remove("hidden");
+}
+
+function openMainDirect() {
+  state.tier = "high";
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === "high"));
+  renderTable();
+  goStep("main");
+  window.scrollTo(0, 0);
+}
+
+function selectFeeAndLoad(tier) {
+  state.tier = tier;
+  const labelMap = { low: "월 5~6만 원대 기준", mid: "월 8~9만 원대 기준", high: "월 10~11만 원대 기준" };
+  document.getElementById("loading-sub").textContent = labelMap[tier];
+  goStep("loading");
+  const fill = document.getElementById("progress-fill");
+  fill.style.width = "0%";
+  setTimeout(() => { fill.style.width = "100%"; }, 40);
+  setTimeout(() => {
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === tier));
+    renderTable();
+    goStep("main");
+  }, 2000);
+}
+
+const TIERS = {
+  high: { delta: 0, plans: { SK: { name: "베스트(T우주)", fee: 109000 }, KT: { name: "초이스", fee: 110000 }, LG: { name: "플러스플랜", fee: 115000 } } },
+  mid:  { delta: 15, plans: { SK: { name: "89요금제", fee: 89000 }, KT: { name: "90요금제", fee: 90000 }, LG: { name: "85요금제", fee: 85000 } } },
+  low:  { delta: 32, plans: { SK: { name: "59요금제", fee: 59000 }, KT: { name: "61요금제", fee: 61000 }, LG: { name: "61요금제", fee: 61000 } } }
+};
+
+const CARRIER_META = {
+  SK: { label: "SKT", ins: { name: "TAC+6 파손보험", fee: 6500, period: "M+1개월" }, addons: [
+    { name: "우주패스 플러스", fee: 9900, penalty: 5, period: "당월+6개월" },
+    { name: "웨이브&데이터", fee: 9900, penalty: 5, period: "당월+6개월" },
+    { name: "마이스마트콜", fee: 3500, penalty: 2, period: "당월+1개월" }
+  ]},
+  KT: { label: "KT", ins: { name: "365폰케어", fee: 5900, period: "M+3개월" }, addons: [
+    { name: "필수팩L", fee: 9900, penalty: 15, period: "당월+3개월" },
+    { name: "티빙프리미엄 생활구독팩", fee: 21000, penalty: 5, period: "당월+6개월" },
+    { name: "디즈니 프리미엄+스타벅스", fee: 13900, penalty: 6, period: "당월+6개월" }
+  ]},
+  LG: { label: "LG U+", ins: { name: "폰 안심패스", fee: 6200, period: "D+93일" }, addons: [
+    { name: "V컬러링+벨링콘텐츠", fee: 15400, penalty: 5, period: "100일" },
+    { name: "뮤직벨링+002알뜰5000", fee: 14300, penalty: 5, period: "당월+6개월" },
+    { name: "교보문고+구글원", fee: 16500, penalty: 5, period: "100일" }
+  ]}
+};
+
+const MODELS = [
+  {"cat": "갤럭시", "name": "갤럭시 Z플립8", "sub": "256G", "msrp": 168, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [70, 70]}, "SK": [36, 43], "KT": [45, 54], "LG": [29, 33]},
+  {"cat": "갤럭시", "name": "갤럭시 Z플립8", "sub": "512G", "msrp": 194, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [70, 70]}, "SK": [62, 64], "KT": [62, 71], "LG": [55, 42]},
+  {"cat": "갤럭시", "name": "갤럭시 Z폴드8", "sub": "256G", "msrp": 228, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [60, 60]}, "SK": [101, 84], "KT": [93, 109], "LG": [92, 84]},
+  {"cat": "갤럭시", "name": "갤럭시 Z폴드8", "sub": "512G", "msrp": 253, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [60, 60]}, "SK": [126, 110], "KT": [133, 149], "LG": [131, 129]},
+  {"cat": "갤럭시", "name": "갤럭시 Z폴드8 울트라", "sub": "256G", "msrp": 258, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [70, 70]}, "SK": [126, 133], "KT": [135, 144], "LG": [119, 123]},
+  {"cat": "갤럭시", "name": "갤럭시 Z폴드8 울트라", "sub": "512G", "msrp": 283, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [70, 70]}, "SK": [151, 155], "KT": [151, 160], "LG": [144, 131]},
+  {"cat": "갤럭시", "name": "갤럭시 S26", "sub": "256G", "msrp": 125, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [60, 60]}, "SK": [-8, -1], "KT": [-24, 7], "LG": [-28, -10]},
+  {"cat": "갤럭시", "name": "갤럭시 S26+", "sub": "256G", "msrp": 145, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [60, 60]}, "SK": [13, 20], "KT": [6, 38], "LG": [-3, 26]},
+  {"cat": "갤럭시", "name": "갤럭시 S26 울트라", "sub": "256G", "msrp": 180, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [60, 60]}, "SK": [48, 54], "KT": [41, 73], "LG": [27, 58]},
+  {"cat": "갤럭시", "name": "갤럭시 S25", "sub": "256G", "msrp": 116, "pub": {"SK": [50, 50], "KT": [50, 50], "LG": [50, 50]}, "SK": [-4, 2], "KT": [-14, -2], "LG": [-4, -2]},
+  {"cat": "갤럭시", "name": "갤럭시 S25+", "sub": "256G", "msrp": 135, "pub": {"SK": [50, 50], "KT": [50, 50], "LG": [50, 50]}, "SK": [90, 90], "KT": [95, 95], "LG": [95, 95]},
+  {"cat": "갤럭시", "name": "갤럭시 S25 엣지", "sub": "256G", "msrp": 125, "pub": {"SK": [48, 48], "KT": [70, 70], "LG": [60, 60]}, "SK": [24, -2], "KT": [-11, -4], "LG": [-9, -1]},
+  {"cat": "갤럭시", "name": "갤럭시 S26 FE", "sub": "256G", "msrp": 104, "pub": {"SK": [50, 50], "KT": [50, 50], "LG": [50, 50]}, "SK": [-10, 20], "KT": [16, 18], "LG": [22, 22]},
+  {"cat": "아이폰", "name": "아이폰 18듀오", "sub": "256G", "msrp": 330, "pub": {"SK": [45, 45], "KT": [45, 45], "LG": [45, 45]}, "SK": [231, 241], "KT": [246, 248], "LG": [252, 252]},
+  {"cat": "아이폰", "name": "아이폰 18듀오", "sub": "512G", "msrp": 360, "pub": {"SK": [45, 45], "KT": [45, 45], "LG": [45, 45]}, "SK": [261, 271], "KT": [276, 278], "LG": [282, 282]},
+  {"cat": "아이폰", "name": "아이폰17", "sub": "256G", "msrp": 145, "pub": {"SK": [45, 45], "KT": [50, 45], "LG": [55, 45]}, "SK": [51, 41], "KT": [22, 41], "LG": [31, 64]},
+  {"cat": "아이폰", "name": "아이폰17 프로", "sub": "256G", "msrp": 178, "pub": {"SK": [45, 45], "KT": [45, 45], "LG": [55, 45]}, "SK": [86, 118], "KT": [60, 74], "LG": [69, 104]},
+  {"cat": "아이폰", "name": "아이폰17 프로맥스", "sub": "256G", "msrp": 198, "pub": {"SK": [22, 22], "KT": [20, 20], "LG": [20, 20]}, "SK": [134, 161], "KT": [105, 119], "LG": [121, 146]},
+  {"cat": "아이폰", "name": "아이폰 에어", "sub": "256G", "msrp": 158, "pub": {"SK": [55, 55], "KT": [60, 60], "LG": [55, 45]}, "SK": [10, 20], "KT": [15, 29], "LG": [43, 78]},
+  {"cat": "아이폰", "name": "아이폰 17E", "sub": "256G", "msrp": 116, "pub": {"SK": [13, 13], "KT": [45, 45], "LG": [20, 20]}, "SK": [108, 108], "KT": [null, null], "LG": [63, 65]},
+  {"cat": "아이폰", "name": "아이폰 17E", "sub": "512G", "msrp": 145, "pub": {"SK": [13, 13], "KT": [45, 45], "LG": [20, 20]}, "SK": [137, 137], "KT": [null, null], "LG": [93, 95]},
+  {"cat": "아이폰", "name": "아이폰 18프로", "sub": "256G", "msrp": 199, "pub": {"SK": [45, 45], "KT": [45, 45], "LG": [45, 45]}, "SK": [87, 100], "KT": [73, 99], "LG": [68, 87]},
+  {"cat": "아이폰", "name": "아이폰 18프로", "sub": "512G", "msrp": 230, "pub": {"SK": [45, 45], "KT": [45, 45], "LG": [45, 45]}, "SK": [118, 136], "KT": [104, 130], "LG": [99, 118]},
+  {"cat": "아이폰", "name": "아이폰 18프로맥스", "sub": "256G", "msrp": 220, "pub": {"SK": [22, 22], "KT": [20, 20], "LG": [20, 20]}, "SK": [176, 179], "KT": [119, 145], "LG": [116, 135]},
+  {"cat": "아이폰", "name": "아이폰 18프로맥스", "sub": "512G", "msrp": 250, "pub": {"SK": [22, 22], "KT": [20, 20], "LG": [20, 20]}, "SK": [206, 214], "KT": [149, 175], "LG": [145, 164]},
+  {"cat": "실속폰", "name": "갤럭시 퀀텀7", "sub": "128G", "msrp": 72, "pub": {"SK": [36, 36], "KT": [0, 0], "LG": [0, 0]}, "SK": [-27, 17], "KT": [null, null], "LG": [null, null]}
+];
+
+let state = { tier: "high", carrier: "ALL", useAddons: true, activeItem: null };
+function getAddonPenalty(carrier) { return CARRIER_META[carrier].addons.reduce((s, a) => s + a.penalty, 0); }
+
+function renderTable() {
+  const t = TIERS[state.tier];
+  ["SK", "KT", "LG"].forEach(c => { document.getElementById("plan-" + c).textContent = Math.floor(t.plans[c].fee / 1000) + "K"; });
+  const tbody = document.getElementById("table-body");
+  tbody.innerHTML = "";
+  let lastCat = "";
+  const carriers = state.carrier === "ALL" ? ["SK", "KT", "LG"] : [state.carrier];
+  MODELS.forEach((m, idx) => {
+    if (m.cat !== lastCat) {
+      lastCat = m.cat;
+      const trCat = document.createElement("tr");
+      trCat.className = "cat-row";
+      trCat.innerHTML = `<td colspan="${1 + carriers.length * 2}">${m.cat}</td>`;
+      tbody.appendChild(trCat);
+    }
+    const tr = document.createElement("tr");
+    let html = `<td class="model-cell"><span class="m-name">${m.name}</span><span class="m-sub">${m.sub}</span></td>`;
+    carriers.forEach(c => {
+      [0, 1].forEach(typeIdx => {
+        const base = m[c][typeIdx];
+        if (base === null) html += `<td class="p-cell col-${c}"><span class="p-val na">-</span></td>`;
+        else {
+          const penalty = state.useAddons ? 0 : getAddonPenalty(c);
+          const val = base + t.delta + penalty;
+          const isHot80 = m.msrp && val <= m.msrp * 0.20;
+          const isGood70 = m.msrp && !isHot80 && val <= m.msrp * 0.30;
+          const cls = (val <= 0 ? "hot " : "") + (isHot80 ? "hot70" : isGood70 ? "good70" : "");
+          const badgeHtml = isHot80 ? `<span class="hot-badge">HOT⚡</span>` : (isGood70 ? `<span class="good-badge">good</span>` : "");
+          html += `<td class="p-cell col-${c}" onclick="openDetail(${idx}, '${c}', ${typeIdx})">${badgeHtml}<span class="p-val ${cls}">${val}</span></td>`;
+        }
+      });
+    });
+    tr.innerHTML = html;
+    tbody.appendChild(tr);
+  });
+  document.querySelectorAll(".col-SK, .col-KT, .col-LG").forEach(el => {
+    const c = el.classList.contains("col-SK") ? "SK" : el.classList.contains("col-KT") ? "KT" : "LG";
+    el.style.display = (state.carrier === "ALL" || state.carrier === c) ? "" : "none";
+  });
+}
+
+function openDetail(modelIdx, carrier, typeIdx) {
+  const m = MODELS[modelIdx];
+  const t = TIERS[state.tier];
+  const meta = CARRIER_META[carrier];
+  const typeLabel = typeIdx === 0 ? "번호이동" : "기기변경";
+  state.activeItem = {
+    model: `${m.name} ${m.sub}`, carrier, typeLabel,
+    msrp: m.msrp || 0, pub: (m.pub && typeof m.pub === "object") ? ((m.pub[carrier] && m.pub[carrier][typeIdx]) || 0) : (m.pub || 0),
+    basePrice: m[carrier][typeIdx] + t.delta,
+    planFee: t.plans[carrier].fee, planName: t.plans[carrier].name,
+    checkedAddons: meta.addons.map(() => state.useAddons)
+  };
+  document.getElementById("d-title").textContent = `${m.name} ${m.sub}`;
+  document.getElementById("d-sub").textContent = `${meta.label} ${typeLabel} · ${t.plans[carrier].name} · 현금완납`;
+  renderDetailCalc();
+  document.getElementById("detail-modal").classList.add("open");
+}
+
+function renderDetailCalc() {
+  const item = state.activeItem;
+  const meta = CARRIER_META[item.carrier];
+  let penaltySum = 0, addonMonthlySum = 0;
+  const listEl = document.getElementById("d-addon-list");
+  listEl.innerHTML = "";
+  meta.addons.forEach((a, i) => {
+    const checked = item.checkedAddons[i];
+    if (checked) addonMonthlySum += a.fee; else penaltySum += a.penalty;
+    const row = document.createElement("label");
+    row.className = "addon-row";
+    row.innerHTML = `<span><input type="checkbox" ${checked ? "checked" : ""} onchange="toggleModalAddon(${i})"> ${a.name} <em style="font-style:normal;color:var(--muted);font-size:11px;">(${a.period})</em></span><span style="color:var(--gold-muted); font-size:12px;">월 ${a.fee.toLocaleString()}원 · 미가입 +${a.penalty}만</span>`;
+    listEl.appendChild(row);
+  });
+  const finalVal = item.basePrice + penaltySum;
+  const storeSupport = Math.max(0, item.msrp - item.pub - finalVal);
+  document.getElementById("d-msrp").textContent = `${item.msrp.toLocaleString()}만원`;
+  document.getElementById("d-pub").textContent = `-${item.pub.toLocaleString()}만원`;
+  document.getElementById("d-store").textContent = `-${storeSupport.toLocaleString()}만원`;
+  document.getElementById("d-net-device").textContent = finalVal <= 0 ? `할부원금 0원 (초과 지원 ${Math.abs(finalVal)}만원)` : `${finalVal}만원`;
+  document.getElementById("d-final-price").textContent = `${finalVal}만원`;
+  document.getElementById("d-final-desc").textContent = finalVal <= 0 ? `단말기 할부원금 0원 (초과 지원분 ${Math.abs(finalVal)}만원)` : `출고가-공시-매장지원 적용가`;
+  const totalMonthly = item.planFee + meta.ins.fee + addonMonthlySum;
+  document.getElementById("d-plan-fee").textContent = `월 ${item.planFee.toLocaleString()}원`;
+  document.getElementById("d-ins-period").textContent = meta.ins.period;
+  document.getElementById("d-ins-fee").textContent = `월 ${meta.ins.fee.toLocaleString()}원`;
+  document.getElementById("d-addon-fee").textContent = `월 ${addonMonthlySum.toLocaleString()}원`;
+  document.getElementById("d-total-monthly").textContent = `월 ${totalMonthly.toLocaleString()}원`;
+}
+
+function toggleModalAddon(i) { state.activeItem.checkedAddons[i] = !state.activeItem.checkedAddons[i]; renderDetailCalc(); }
+function closeDetailModal() { document.getElementById("detail-modal").classList.remove("open"); }
+function openQuoteModal() { document.getElementById("quote-modal").classList.add("open"); }
+function closeQuoteModal() { document.getElementById("quote-modal").classList.remove("open"); }
+function applyToQuote() {
+  const item = state.activeItem;
+  document.getElementById("q-model").value = item.model;
+  document.getElementById("q-carrier").value = `${CARRIER_META[item.carrier].label} ${item.typeLabel} (${item.planName})`;
+  closeDetailModal(); openQuoteModal();
+}
+function submitQuote(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = "접수 완료! 카톡/전화로 안내드릴게요";
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = "신청 완료하기";
+    btn.disabled = false;
+    closeQuoteModal();
+  }, 1500);
+}
+
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.tier = btn.dataset.tier;
+    renderTable();
+  });
+});
+document.querySelectorAll(".c-link").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".c-link").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.carrier = btn.dataset.carrier;
+    renderTable();
+  });
+});
+document.getElementById("global-addon-btn").addEventListener("click", function() {
+  state.useAddons = !state.useAddons;
+  this.classList.toggle("on", state.useAddons);
+  this.textContent = state.useAddons ? "✔ 부가서비스 포함가" : "✖ 부가서비스 미가입가";
+  renderTable();
+});
+
+function openCertFallback(e) {
+  const certUrl = "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000203576&YN=1";
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    return true;
+  }
+  e.preventDefault();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(certUrl).catch(() => {});
+  }
+  const el = e.currentTarget;
+  const orig = el.textContent;
+  el.textContent = "✓ 승낙서 주소 복사됨 (PRE0000203576)";
+  setTimeout(() => { el.textContent = orig; }, 2200);
+  return false;
+}
+
+function getVisitorSid() {
+  try {
+    let sid = sessionStorage.getItem("bh_sid");
+    if (!sid) {
+      sid = "v_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+      sessionStorage.setItem("bh_sid", sid);
+    }
+    return sid;
+  } catch (e) {
+    return "v_anon";
+  }
+}
+
+async function pingActiveVisitors() {
+  try {
+    const res = await fetch("api/ping", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sid: getVisitorSid() })
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.active === "number") {
+      const el = document.getElementById("live-visitor-count");
+      if (el) el.textContent = data.active + "명";
+    }
+  } catch (e) {}
+}
+
+pingActiveVisitors();
+setInterval(pingActiveVisitors, 15000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") pingActiveVisitors();
+});
+</script>
+</body>
+</html>
