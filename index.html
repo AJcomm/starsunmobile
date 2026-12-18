@@ -1251,7 +1251,7 @@ function renderDetailCalc() {
   document.getElementById("d-store").textContent = `-${storeSupport.toLocaleString()}만원`;
   document.getElementById("d-net-device").textContent = finalVal <= 0 ? `할부원금 0원 (초과 지원 ${Math.abs(finalVal)}만원)` : `${finalVal}만원`;
   document.getElementById("d-final-price").textContent = `${finalVal}만원`;
-  document.getElementById("d-final-desc").textContent = finalVal <= 0 ? `단말기 할부원금 0원 (초과 지원분 ${Math.abs(finalVal)}만원)` : `출고가-공시-매장지원 적용가`;
+  document.getElementById("d-final-desc").innerHTML = finalVal <= 0 ? `단말기 할부원금 0원<br>(초과 지원분 ${Math.abs(finalVal)}만원)` : `출고가-공시-매장지원 적용가`;
   const totalMonthly = item.planFee + meta.ins.fee + addonMonthlySum;
   document.getElementById("d-plan-fee").textContent = `월 ${item.planFee.toLocaleString()}원`;
   document.getElementById("d-ins-period").textContent = meta.ins.period;
