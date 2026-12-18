@@ -522,6 +522,12 @@
     border-color: var(--gold);
     font-weight: 700;
   }
+  .addon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
   .addon-link {
     background: transparent;
     border: 1px solid var(--slate-border);
@@ -537,6 +543,64 @@
     border-color: var(--gold);
     color: var(--gold);
   }
+  .addon-info-box {
+    background: rgba(244, 220, 98, 0.10);
+    border: 1px solid rgba(244, 220, 98, 0.42);
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--gold-muted);
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.3;
+  }
+  .addon-info-box:active { transform: scale(0.98); }
+  .plan-info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: inherit;
+    opacity: 0.88;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 2px;
+    margin-left: 1px;
+    vertical-align: middle;
+    line-height: 1;
+    font-family: inherit;
+  }
+  .plan-info-btn:hover { opacity: 1; }
+  .info-section {
+    background: var(--surface-soft);
+    border: 1px solid var(--slate-border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .info-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .info-kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .info-kv:last-child { border-bottom: none; }
+  .info-k { color: var(--muted); flex-shrink: 0; }
+  .info-v { color: var(--ink); font-weight: 600; text-align: right; }
 
   /* Table */
   .table-card {
@@ -907,7 +971,10 @@
           <button class="c-link" data-carrier="KT">KT</button>
           <button class="c-link" data-carrier="LG">LG U+</button>
         </div>
-        <button class="addon-link on" id="global-addon-btn">✔ 부가서비스 포함가</button>
+        <div class="addon-wrap">
+          <button class="addon-link on" id="global-addon-btn">✔ 부가서비스 포함가</button>
+          <button type="button" class="addon-info-box" id="open-addon-info-btn">📋 부가서비스 상세내용 보기</button>
+        </div>
       </div>
     </div>
 
@@ -916,9 +983,9 @@
         <thead>
           <tr>
             <th class="th-model" rowspan="2">기종</th>
-            <th class="col-SK" colspan="2">SKT <span id="plan-SK">109K</span></th>
-            <th class="col-KT" colspan="2">KT <span id="plan-KT">110K</span></th>
-            <th class="col-LG" colspan="2">LG U+ <span id="plan-LG">115K</span></th>
+            <th class="col-SK" colspan="2">SKT <span id="plan-SK">109K</span> <button type="button" class="plan-info-btn" onclick="openPlanModal('SK')" aria-label="SKT 요금제 상세">ⓘ</button></th>
+            <th class="col-KT" colspan="2">KT <span id="plan-KT">110K</span> <button type="button" class="plan-info-btn" onclick="openPlanModal('KT')" aria-label="KT 요금제 상세">ⓘ</button></th>
+            <th class="col-LG" colspan="2">LG U+ <span id="plan-LG">115K</span> <button type="button" class="plan-info-btn" onclick="openPlanModal('LG')" aria-label="LG U+ 요금제 상세">ⓘ</button></th>
           </tr>
           <tr class="subhead">
             <th class="col-SK">통신사이동</th><th class="col-SK">기기변경</th>
@@ -982,6 +1049,18 @@
       <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 카톡 문의</a>
       <a class="btn-gold" href="tel:01047681677" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;background:#1a2b49;color:var(--gold);border:1px solid var(--gold-border);">📞 전화하기</a>
     </div>
+  </div>
+</div>
+
+<!-- Info Popup Modal (요금제 / 부가서비스 상세) -->
+<div class="modal-backdrop" id="info-modal">
+  <div class="modal">
+    <div class="modal-top">
+      <span style="font-size: 14px; font-weight: 700; color: var(--gold);" id="info-modal-title"></span>
+      <button class="close-btn" onclick="closeInfoModal()">✕</button>
+    </div>
+    <div id="info-modal-sub" style="font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.45;"></div>
+    <div id="info-modal-body"></div>
   </div>
 </div>
 
@@ -1303,6 +1382,90 @@ document.getElementById("global-addon-btn").addEventListener("click", function()
   this.classList.toggle("on", state.useAddons);
   this.textContent = state.useAddons ? "✔ 부가서비스 포함가" : "✖ 부가서비스 미가입가";
   renderTable();
+});
+
+const PLAN_DETAILS = {
+  SK: {
+    high: { name: "5GX 프라임플러스 (베스트·T우주)", fee: "월 109,000원", data: "데이터 완전 무제한 (공유·테더링 50GB)", voice: "집·이동전화 무제한 / 문자 기본제공 (부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "T우주 / 웨이브·플로 등 선택 혜택" },
+    mid:  { name: "5GX 프라임 (89요금제)", fee: "월 89,000원", data: "데이터 완전 무제한 (공유·테더링 30GB)", voice: "집·이동전화 무제한 / 문자 기본제공 (부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "함께쓰기 1회선 무료" },
+    low:  { name: "베이직플러스 (59요금제)", fee: "월 59,000원", data: "월 24GB + 소진 후 최대 1Mbps 무제한", voice: "집·이동전화 무제한 / 문자 기본제공 (부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "실속형 기본 5G 요금제" }
+  },
+  KT: {
+    high: { name: "5G 초이스 스페셜", fee: "월 110,000원", data: "데이터 완전 무제한 (공유·테더링 70GB)", voice: "음성·문자 무제한 (영상·부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "OTT/제휴 초이스 + 플러스 혜택, 멤버십 VVIP" },
+    mid:  { name: "5G 초이스 베이직", fee: "월 90,000원", data: "데이터 완전 무제한 (공유·테더링 40GB)", voice: "음성·문자 무제한 (영상·부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "초이스 혜택 택1, 멤버십 VIP" },
+    low:  { name: "5G 슬림 (61요금제)", fee: "월 61,000원", data: "월 21GB + 소진 후 최대 1Mbps 무제한", voice: "음성·문자 무제한 (영상·부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "실속형 기본 5G 요금제" }
+  },
+  LG: {
+    high: { name: "5G 프리미어 슈퍼 (플러스플랜)", fee: "월 115,000원", data: "데이터 완전 무제한 (공유·테더링 50GB)", voice: "집·이동전화·문자 무제한 (부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "카테고리팩 / 멀티팩 혜택 제공" },
+    mid:  { name: "5G 프리미어 에센셜 (85요금제)", fee: "월 85,000원", data: "데이터 완전 무제한 (공유·테더링 15GB)", voice: "집·이동전화·문자 무제한 (부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "실속 무제한 5G 요금제" },
+    low:  { name: "5G 심플+ (61요금제)", fee: "월 61,000원", data: "월 31GB + 소진 후 최대 1Mbps 무제한", voice: "집·이동전화·문자 무제한 (부가 300분)", period: "6개월 유지 (공통지원금 기준)", benefit: "실속형 기본 5G 요금제" }
+  }
+};
+
+function openPlanModal(carrier) {
+  const meta = CARRIER_META[carrier];
+  const details = PLAN_DETAILS[carrier];
+  const tierOrder = [state.tier, ...["high", "mid", "low"].filter(k => k !== state.tier)];
+  const tierLabels = { high: "10~11만 원대 (현재 시세표 기준)", mid: "8~9만 원대", low: "5~6만 원대" };
+  document.getElementById("info-modal-title").textContent = `${meta.label} 요금제 상세 안내`;
+  document.getElementById("info-modal-sub").textContent = "부가세(VAT) 포함 월정액 기준이며, 개통 후 6개월 유지 시 이후 자유롭게 요금제 변경이 가능합니다.";
+  document.getElementById("info-modal-body").innerHTML = tierOrder.map(k => {
+    const d = details[k];
+    const badge = k === state.tier ? '<span style="font-size:10px;background:var(--gold);color:var(--bg);padding:2px 6px;border-radius:6px;">선택됨</span>' : `<span style="font-size:10px;color:var(--muted);">${tierLabels[k]}</span>`;
+    return `
+      <div class="info-section">
+        <div class="info-section-head"><span>${d.name}</span>${badge}</div>
+        <div class="info-kv"><span class="info-k">월 요금</span><span class="info-v">${d.fee}</span></div>
+        <div class="info-kv"><span class="info-k">데이터</span><span class="info-v">${d.data}</span></div>
+        <div class="info-kv"><span class="info-k">음성·문자</span><span class="info-v">${d.voice}</span></div>
+        <div class="info-kv"><span class="info-k">유지기간</span><span class="info-v">${d.period}</span></div>
+        <div class="info-kv"><span class="info-k">주요 혜택</span><span class="info-v">${d.benefit}</span></div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("info-modal").classList.add("open");
+}
+
+function openAddonModal() {
+  document.getElementById("info-modal-title").textContent = "통신사별 부가서비스 상세 안내";
+  document.getElementById("info-modal-sub").textContent = "시세표의 '부가서비스 포함가'에 반영된 통신사별 보험·부가서비스 목록입니다. 가입은 선택사항이며, 개통 후 중도 해지 시 위약금이나 지원금 환수 조건은 없습니다.";
+  const carriers = state.carrier === "ALL" ? ["SK", "KT", "LG"] : [state.carrier];
+  document.getElementById("info-modal-body").innerHTML = carriers.map(c => {
+    const m = CARRIER_META[c];
+    const totalAddonFee = m.ins.fee + m.addons.reduce((s, a) => s + a.fee, 0);
+    const totalPenalty = m.addons.reduce((s, a) => s + a.penalty, 0);
+    return `
+      <div class="info-section">
+        <div class="info-section-head">
+          <span>${m.label}</span>
+          <span style="font-size:11px;color:var(--muted);">합계 월 ${totalAddonFee.toLocaleString()}원 · 미가입 시 +${totalPenalty}만 원</span>
+        </div>
+        <div class="info-kv">
+          <span class="info-k">🛡 ${m.ins.name} (단말보험 · ${m.ins.period})</span>
+          <span class="info-v">월 ${m.ins.fee.toLocaleString()}원</span>
+        </div>
+        ${m.addons.map(a => `
+          <div class="info-kv">
+            <span class="info-k">· ${a.name} (${a.period})</span>
+            <span class="info-v">월 ${a.fee.toLocaleString()}원 <span style="color:var(--muted);font-weight:500;">(미가입 +${a.penalty}만)</span></span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }).join("") + `
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;">
+      ※ 각 기종을 터치하면 원하는 부가서비스만 골라 최종 금액을 바로 계산해 보실 수 있습니다.
+    </div>
+  `;
+  document.getElementById("info-modal").classList.add("open");
+}
+
+function closeInfoModal() {
+  document.getElementById("info-modal").classList.remove("open");
+}
+document.getElementById("open-addon-info-btn").addEventListener("click", openAddonModal);
+document.getElementById("info-modal").addEventListener("click", function(e) {
+  if (e.target === this) closeInfoModal();
 });
 
 function openCertFallback(e) {
