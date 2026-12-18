@@ -309,6 +309,19 @@
   }
   .feed-row span { color: var(--white); font-weight: 600; }
   .feed-row small { color: var(--gold); font-size: 13px; font-weight: 650; }
+  .feed-row span.ticker-new {
+    display: inline-block;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
 
   .btn-gold {
     width: 100%;
@@ -1090,31 +1103,38 @@
 const TICKERS = [
   {
     "who": "임*범 · 기변 · S26 0만 원",
-    "status": "개통완료"
+    "status": "개통완료",
+    "isNew": true
   },
   {
     "who": "정*주 · 기변 · Z플립8 78만 원",
-    "status": "개통완료"
+    "status": "개통완료",
+    "isNew": true
   },
   {
     "who": "오*준 · 기변 · Z폴드8 168만 원",
-    "status": "개통완료"
+    "status": "개통완료",
+    "isNew": true
   },
   {
     "who": "우*봉 · 번이 · S26 0만 원",
-    "status": "개통완료"
+    "status": "개통완료",
+    "isNew": true
   },
   {
     "who": "최*윤 · 번이 · S26 0만 원",
-    "status": "개통완료"
+    "status": "개통완료",
+    "isNew": true
   },
   {
     "who": "김*숙 · 번이 · A18 0만 원",
-    "status": "개통완료"
+    "status": "개통완료",
+    "isNew": true
   },
   {
     "who": "이*권 · 기변 · S26 140만 원",
-    "status": "개통완료"
+    "status": "개통완료",
+    "isNew": true
   },
   {
     "who": "우*균 · 기변 · S26 7만 원",
@@ -1203,7 +1223,7 @@ const tickerEl = document.getElementById("ticker-list");
 [...TICKERS, ...TICKERS].forEach(item => {
   const div = document.createElement("div");
   div.className = "feed-row";
-  div.innerHTML = `<span>${item.who}</span><small>${item.status}</small>`;
+  div.innerHTML = `<span>${item.who}${item.isNew ? "<span class=\"ticker-new\">NEW</span>" : ""}</span><small>${item.status}</small>`;
   tickerEl.appendChild(div);
 });
 
