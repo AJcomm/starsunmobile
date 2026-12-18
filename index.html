@@ -602,6 +602,28 @@
   .info-k { color: var(--muted); flex-shrink: 0; }
   .info-v { color: var(--ink); font-weight: 600; text-align: right; }
 
+  /* 기종별 단말보험 상세표 (부가서비스 상세 모달) */
+  .ins-block { margin-top: 14px; }
+  .ins-table-title { font-size: 13px; font-weight: 700; color: var(--gold); margin: 0 0 8px; }
+  .ins-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .ins-table th, .ins-table td { padding: 6px 3px; text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(244, 220, 98, 0.14); }
+  .ins-table thead th { font-size: 10.5px; font-weight: 700; color: var(--gold); background: rgba(16, 33, 59, 0.6); line-height: 1.3; }
+  .ins-table thead th small { display: block; font-size: 8.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .ins-table thead th.ins-h-SK { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
+  .ins-table thead th.ins-h-KT { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+  .ins-table thead th.ins-h-LG { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
+  .ins-table td.ins-model { text-align: left; padding-left: 4px; font-size: 10.5px; font-weight: 650; color: var(--white); line-height: 1.25; word-break: keep-all; }
+  .ins-table td.ins-c-SK { background: rgba(59, 130, 246, 0.10); }
+  .ins-table td.ins-c-KT { background: rgba(239, 68, 68, 0.09); }
+  .ins-table td.ins-c-LG { background: rgba(236, 72, 153, 0.09); }
+  .ins-nm { display: block; font-size: 9px; color: var(--gold-muted); line-height: 1.25; word-break: keep-all; }
+  .ins-fee { display: block; font-size: 10.5px; font-weight: 750; color: var(--white); margin-top: 2px; }
+  .ins-note { font-size: 10px; color: var(--muted); line-height: 1.55; margin-top: 8px; word-break: keep-all; }
+  .ins-note b { color: var(--gold-muted); font-weight: 700; }
+  .dl-row.ins-row { font-size: 12.5px; gap: 8px; }
+  .dl-row.ins-row span:first-child { line-height: 1.35; }
+  .dl-row.ins-row span:last-child { white-space: nowrap; }
+
   /* Table */
   .table-card {
     background: var(--surface-soft);
@@ -1036,7 +1058,7 @@
     </div>
     <div class="dl-box">
       <div class="dl-row"><span>선택 요금제 (6개월 유지)</span><span id="d-plan-fee"></span></div>
-      <div class="dl-row"><span>단말 보험 (<span id="d-ins-period"></span>)</span><span id="d-ins-fee"></span></div>
+      <div class="dl-row ins-row"><span>단말 보험 · <span id="d-ins-name"></span> (<span id="d-ins-period"></span>)</span><span id="d-ins-fee"></span></div>
       <div class="dl-row"><span>선택 부가서비스</span><span id="d-addon-fee"></span></div>
       <div class="dl-row total"><span>처음 예상 월 요금</span><span id="d-total-monthly"></span></div>
     </div>
@@ -1201,22 +1223,69 @@ const TIERS = {
 };
 
 const CARRIER_META = {
-  SK: { label: "SKT", ins: { name: "TAC+6 파손보험", fee: 6500, period: "M+1개월" }, addons: [
+  SK: { label: "SKT", ins: { name: "T 올케어+6 파손", fee: 6500, period: "M+1개월" }, addons: [
     { name: "우주패스 플러스", fee: 9900, penalty: 5, period: "당월+6개월" },
     { name: "웨이브&데이터", fee: 9900, penalty: 5, period: "당월+6개월" },
     { name: "마이스마트콜", fee: 3500, penalty: 2, period: "당월+1개월" }
   ]},
-  KT: { label: "KT", ins: { name: "365폰케어", fee: 5900, period: "M+3개월" }, addons: [
+  KT: { label: "KT", ins: { name: "KT 365 폰케어 파손", fee: 5900, period: "M+3개월" }, addons: [
     { name: "필수팩L", fee: 9900, penalty: 15, period: "당월+3개월" },
     { name: "티빙프리미엄 생활구독팩", fee: 21000, penalty: 5, period: "당월+6개월" },
     { name: "디즈니 프리미엄+스타벅스", fee: 13900, penalty: 6, period: "당월+6개월" }
   ]},
-  LG: { label: "LG U+", ins: { name: "폰 안심패스", fee: 6200, period: "D+93일" }, addons: [
+  LG: { label: "LG U+", ins: { name: "폰안심패스(파손 고급)", fee: 6200, period: "D+93일" }, addons: [
     { name: "V컬러링+벨링콘텐츠", fee: 15400, penalty: 5, period: "100일" },
     { name: "뮤직벨링+002알뜰5000", fee: 14300, penalty: 5, period: "당월+6개월" },
     { name: "교보문고+구글원", fee: 16500, penalty: 5, period: "100일" }
   ]}
 };
+
+// ── 기종별 단말보험 매핑 (통신사별 실제 보험 상품명 · 월 보험료) ─────────────────────
+// 2026-12-18 각 통신사 공식 상품표(파손형) 기준
+//  · SKT  T 올케어+6 (T world) : 파손 6,500(갤럭시Z 폴드·플립 제외) / 파손F 9,100(갤럭시Z 폴드·플립)
+//                                / i파손 6,900(아이폰, Duo 제외) / i파손F 15,200(아이폰 Duo)
+//  · KT   365 폰케어 (KT닷컴·KT 휴대폰보험 보상센터) : 파손 5,900(출고가 제한 없음, 폴드 제외)
+//                                / 폰케어 i18 파손 7,000(아이폰 18 Pro·Pro Max·Duo, 2026-09-18~12-31 모집)
+//                                / 폰케어_폴드8 11,500(Z폴드8·울트라, 분실+도난+파손) / 폰케어_플립8 8,000(Z플립8, 분실+도난+파손)
+//  · LG U+ 폰안심패스 : 파손 고급 6,200(출고가 100만원 초과) / 파손 일반 4,900(100만원 이하)
+//                                / 폴드·플립 파손 9,500(폴더블-삼성·애플) / I 파손 고급 5,000(100만원 초과) / I 파손 일반 4,800(100만원 이하)
+//  · 키는 MODELS의 "기종명 용량" 그대로 — 매일 12:30 엑셀 자동반영 루틴이 MODELS(단가)만 갱신해도 이 표는 유지된다.
+//  · 유지기간은 CARRIER_META[carrier].ins.period 를 따른다(M+1개월 / M+3개월 / D+93일).
+const MODEL_INSURANCE = {
+  "갤럭시 Z플립8 256G": { SK: ["T 올케어+6 파손F", 9100], KT: ["KT 폰케어_플립8", 8000], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "갤럭시 Z플립8 512G": { SK: ["T 올케어+6 파손F", 9100], KT: ["KT 폰케어_플립8", 8000], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "갤럭시 Z폴드8 256G": { SK: ["T 올케어+6 파손F", 9100], KT: ["KT 폰케어_폴드8", 11500], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "갤럭시 Z폴드8 512G": { SK: ["T 올케어+6 파손F", 9100], KT: ["KT 폰케어_폴드8", 11500], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "갤럭시 Z폴드8 울트라 256G": { SK: ["T 올케어+6 파손F", 9100], KT: ["KT 폰케어_폴드8", 11500], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "갤럭시 Z폴드8 울트라 512G": { SK: ["T 올케어+6 파손F", 9100], KT: ["KT 폰케어_폴드8", 11500], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "갤럭시 S26 256G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 고급)", 6200] },
+  "갤럭시 S26+ 256G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 고급)", 6200] },
+  "갤럭시 S26 울트라 256G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 고급)", 6200] },
+  "갤럭시 S25 256G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 고급)", 6200] },
+  "갤럭시 S25+ 256G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 고급)", 6200] },
+  "갤럭시 S25 엣지 256G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 고급)", 6200] },
+  "갤럭시 S26 FE 256G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 고급)", 6200] },
+  "아이폰 18듀오 256G": { SK: ["T 올케어+6 i파손F", 15200], KT: ["KT 폰케어 i18 파손", 7000], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "아이폰 18듀오 512G": { SK: ["T 올케어+6 i파손F", 15200], KT: ["KT 폰케어 i18 파손", 7000], LG: ["폰안심패스(폴드/플립 파손)", 9500] },
+  "아이폰17 256G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰17 프로 256G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰17 프로맥스 256G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰 에어 256G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰 17E 256G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰 17E 512G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰 18프로 256G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 폰케어 i18 파손", 7000], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰 18프로 512G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 폰케어 i18 파손", 7000], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰 18프로맥스 256G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 폰케어 i18 파손", 7000], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "아이폰 18프로맥스 512G": { SK: ["T 올케어+6 i파손", 6900], KT: ["KT 폰케어 i18 파손", 7000], LG: ["폰안심패스(I 파손 고급)", 5000] },
+  "갤럭시 퀀텀7 128G": { SK: ["T 올케어+6 파손", 6500], KT: ["KT 365 폰케어 파손", 5900], LG: ["폰안심패스(파손 일반)", 4900] }
+};
+
+function getModelInsurance(modelKey, carrier) {
+  const row = MODEL_INSURANCE[modelKey];
+  const base = CARRIER_META[carrier].ins;
+  if (row && row[carrier]) return { name: row[carrier][0], fee: row[carrier][1], period: base.period };
+  return { name: base.name, fee: base.fee, period: base.period };
+}
 
 const MODELS = [
   {"cat": "갤럭시", "name": "갤럭시 Z플립8", "sub": "256G", "msrp": 168, "pub": {"SK": [60, 60], "KT": [60, 60], "LG": [70, 70]}, "SK": [24, 34], "KT": [40, 44], "LG": [24, 28]},
@@ -1323,6 +1392,7 @@ function renderDetailCalc() {
     row.innerHTML = `<span><input type="checkbox" ${checked ? "checked" : ""} onchange="toggleModalAddon(${i})"> ${a.name} <em style="font-style:normal;color:var(--muted);font-size:11px;">(${a.period})</em></span><span style="color:var(--gold-muted); font-size:12px;">월 ${a.fee.toLocaleString()}원 · 미가입 +${a.penalty}만</span>`;
     listEl.appendChild(row);
   });
+  const modelIns = getModelInsurance(item.model, item.carrier);
   const finalVal = item.basePrice + penaltySum;
   const storeSupport = Math.max(0, item.msrp - item.pub - finalVal);
   document.getElementById("d-msrp").textContent = `${item.msrp.toLocaleString()}만원`;
@@ -1331,10 +1401,11 @@ function renderDetailCalc() {
   document.getElementById("d-net-device").textContent = finalVal <= 0 ? `할부원금 0원 (초과 지원 ${Math.abs(finalVal)}만원)` : `${finalVal}만원`;
   document.getElementById("d-final-price").textContent = `${finalVal}만원`;
   document.getElementById("d-final-desc").innerHTML = finalVal <= 0 ? `단말기 할부원금 0원<br>(초과 지원분 ${Math.abs(finalVal)}만원)` : `출고가-공시-매장지원 적용가`;
-  const totalMonthly = item.planFee + meta.ins.fee + addonMonthlySum;
+  const totalMonthly = item.planFee + modelIns.fee + addonMonthlySum;
   document.getElementById("d-plan-fee").textContent = `월 ${item.planFee.toLocaleString()}원`;
-  document.getElementById("d-ins-period").textContent = meta.ins.period;
-  document.getElementById("d-ins-fee").textContent = `월 ${meta.ins.fee.toLocaleString()}원`;
+  document.getElementById("d-ins-name").textContent = modelIns.name;
+  document.getElementById("d-ins-period").textContent = modelIns.period;
+  document.getElementById("d-ins-fee").textContent = `월 ${modelIns.fee.toLocaleString()}원`;
   document.getElementById("d-addon-fee").textContent = `월 ${addonMonthlySum.toLocaleString()}원`;
   document.getElementById("d-total-monthly").textContent = `월 ${totalMonthly.toLocaleString()}원`;
 }
@@ -1426,23 +1497,70 @@ function openPlanModal(carrier) {
   document.getElementById("info-modal").classList.add("open");
 }
 
+function getInsFeeRange(carrier) {
+  let min = Infinity, max = 0;
+  Object.keys(MODEL_INSURANCE).forEach(k => {
+    const f = MODEL_INSURANCE[k][carrier][1];
+    if (f < min) min = f;
+    if (f > max) max = f;
+  });
+  return [min, max];
+}
+
+function buildInsuranceTable() {
+  const carriers = ["SK", "KT", "LG"];
+  const rows = Object.keys(MODEL_INSURANCE).map(k => {
+    const r = MODEL_INSURANCE[k];
+    return `<tr>
+      <td class="ins-model">${k}</td>
+      ${carriers.map(c => `<td class="ins-c-${c}"><span class="ins-nm">${r[c][0]}</span><span class="ins-fee">월 ${r[c][1].toLocaleString()}원</span></td>`).join("")}
+    </tr>`;
+  }).join("");
+  return `
+    <div class="ins-block">
+      <div class="ins-table-title">📱 기종별 단말보험 상세 (${Object.keys(MODEL_INSURANCE).length}기종 · SKT / KT / LG U+)</div>
+      <table class="ins-table">
+        <colgroup><col style="width:27%"><col style="width:24.3%"><col style="width:24.3%"><col style="width:24.4%"></colgroup>
+        <thead>
+          <tr>
+            <th>기종</th>
+            <th class="ins-h-SK">SKT<small>유지 ${CARRIER_META.SK.ins.period}</small></th>
+            <th class="ins-h-KT">KT<small>유지 ${CARRIER_META.KT.ins.period}</small></th>
+            <th class="ins-h-LG">LG U+<small>유지 ${CARRIER_META.LG.ins.period}</small></th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="ins-note">
+        ※ 2026-12-18 기준 각 통신사 공식 상품표의 <b>파손형</b> 상품명·월 보험료입니다(부가세 포함 월 이용료).<br>
+        · SKT <b>T 올케어+6</b>(T world): 파손 6,500원(갤럭시Z 폴드·플립 제외) / 파손F 9,100원(갤럭시Z 폴드·플립) / i파손 6,900원(아이폰, Duo 제외) / i파손F 15,200원(아이폰 Duo)<br>
+        · KT <b>365 폰케어</b>(KT닷컴·KT 휴대폰보험 보상센터): 파손 5,900원(출고가 제한 없음, 폴드 제외) / 아이폰 18 Pro·Pro Max·Duo는 폰케어 i18 파손 7,000원(2026-09-18~12-31 모집) / 갤럭시 Z폴드8·울트라·플립8은 폴더블8 전용 상품(분실+도난+파손, 파손 전용 상품 없음)<br>
+        · LG U+ <b>폰안심패스</b>: 안드로이드 파손 고급 6,200원(출고가 100만원 초과)·파손 일반 4,900원(100만원 이하) / 아이폰 I 파손 고급 5,000원(100만원 초과)·I 파손 일반 4,800원(100만원 이하) / 폴드·플립·아이폰 Duo는 폴드/플립 파손 9,500원<br>
+        · 월 보험료는 가입 시점·통신사 정책·프로모션에 따라 달라질 수 있으며, 부가서비스는 선택사항입니다(중도 해지 시 위약금·지원금 환수 없음).
+      </div>
+    </div>
+  `;
+}
+
 function openAddonModal() {
   document.getElementById("info-modal-title").textContent = "통신사별 부가서비스 상세 안내";
-  document.getElementById("info-modal-sub").textContent = "시세표의 '부가서비스 포함가'에 반영된 통신사별 보험·부가서비스 목록입니다. 가입은 선택사항이며, 개통 후 중도 해지 시 위약금이나 지원금 환수 조건은 없습니다.";
+  document.getElementById("info-modal-sub").textContent = "시세표의 '부가서비스 포함가'에 반영된 통신사별 부가서비스와 기종별 단말보험 목록입니다. 가입은 선택사항이며, 개통 후 중도 해지 시 위약금이나 지원금 환수 조건은 없습니다.";
   const carriers = state.carrier === "ALL" ? ["SK", "KT", "LG"] : [state.carrier];
   document.getElementById("info-modal-body").innerHTML = carriers.map(c => {
     const m = CARRIER_META[c];
-    const totalAddonFee = m.ins.fee + m.addons.reduce((s, a) => s + a.fee, 0);
+    const addonSum = m.addons.reduce((s, a) => s + a.fee, 0);
     const totalPenalty = m.addons.reduce((s, a) => s + a.penalty, 0);
+    const [insMin, insMax] = getInsFeeRange(c);
+    const insRange = insMin === insMax ? `월 ${insMin.toLocaleString()}원` : `월 ${insMin.toLocaleString()}~${insMax.toLocaleString()}원`;
     return `
       <div class="info-section">
         <div class="info-section-head">
           <span>${m.label}</span>
-          <span style="font-size:11px;color:var(--muted);">합계 월 ${totalAddonFee.toLocaleString()}원 · 미가입 시 +${totalPenalty}만 원</span>
+          <span style="font-size:11px;color:var(--muted);">부가서비스 합계 월 ${addonSum.toLocaleString()}원 · 미가입 시 +${totalPenalty}만 원</span>
         </div>
         <div class="info-kv">
-          <span class="info-k">🛡 ${m.ins.name} (단말보험 · ${m.ins.period})</span>
-          <span class="info-v">월 ${m.ins.fee.toLocaleString()}원</span>
+          <span class="info-k" style="flex-shrink:1;">🛡 단말보험 (유지 ${m.ins.period} · 기종별 상이)</span>
+          <span class="info-v" style="white-space:nowrap;">${insRange}</span>
         </div>
         ${m.addons.map(a => `
           <div class="info-kv">
@@ -1452,7 +1570,7 @@ function openAddonModal() {
         `).join("")}
       </div>
     `;
-  }).join("") + `
+  }).join("") + buildInsuranceTable() + `
     <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;">
       ※ 각 기종을 터치하면 원하는 부가서비스만 골라 최종 금액을 바로 계산해 보실 수 있습니다.
     </div>
