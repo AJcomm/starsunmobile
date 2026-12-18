@@ -1356,5 +1356,95 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") pingActiveVisitors();
 });
 </script>
+
+<!-- ===== [별해모바일] 채널별 유입 추적 (starsunmobile.co.kr → 구글 시트 집계) ===== -->
+<script>
+(function () {
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbynaYwAVkWfmXmvWrMilfUszDoNjE7AiOHoxUCkwbYk_nzxyX82wt-SQCQTVWbVokFn/exec";
+  var K_SRC = "bh_track_src", K_DETAIL = "bh_track_detail", K_SID = "bh_track_sid";
+  var channel = "", detail = "", sid = "";
+
+  function normChannel(raw) {
+    var s = String(raw || "").toLowerCase().trim();
+    if (!s) return "";
+    if (/youtu\.?be|youtube|(^|[^a-z])yt($|[^a-z])/.test(s)) return "youtube";
+    if (/insta|reels|(^|[^a-z])ig($|[^a-z])/.test(s)) return "insta";
+    if (/danggeun|daangn|karrot|당근/.test(s)) return "danggeun";
+    if (/naver|blog|cafe|band|smartstore|place/.test(s)) return "naver";
+    if (/kakao|kko|(^|[^a-z])talk($|[^a-z])/.test(s)) return "kakao";
+    if (/google|gmb|search|maps?/.test(s)) return "google";
+    return "";
+  }
+
+  function fromRef(ref) {
+    var s = String(ref || "").toLowerCase();
+    if (!s) return "";
+    if (s.indexOf("instagram.com") >= 0) return "insta";
+    if (s.indexOf("youtube.com") >= 0 || s.indexOf("youtu.be") >= 0) return "youtube";
+    if (s.indexOf("daangn.com") >= 0 || s.indexOf("karrotmarket.com") >= 0) return "danggeun";
+    if (s.indexOf("naver.com") >= 0 || s.indexOf("naver.me") >= 0 || s.indexOf("band.us") >= 0) return "naver";
+    if (s.indexOf("kakao.com") >= 0 || s.indexOf("kakao.co.kr") >= 0 || s.indexOf("kko.to") >= 0) return "kakao";
+    if (s.indexOf("google.") >= 0 || s.indexOf("goo.gl") >= 0 || s.indexOf("g.co") >= 0) return "google";
+    return "";
+  }
+
+  function qs(name) {
+    try { return new URLSearchParams(location.search).get(name) || ""; } catch (e) { return ""; }
+  }
+  function ssGet(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function init() {
+    var raw = (qs("src") || qs("utm_source") || "").toLowerCase().trim();
+    if (raw) {
+      channel = normChannel(raw) || "direct";
+      detail = raw;
+    } else {
+      var prev = ssGet(K_SRC);
+      if (prev) { channel = prev; detail = ssGet(K_DETAIL) || prev; }
+      else {
+        var ref = document.referrer || "";
+        var ch = fromRef(ref);
+        var host = "";
+        try { if (ref) host = new URL(ref).hostname.replace(/^www\./, ""); } catch (e) {}
+        channel = ch || "direct";
+        detail = host || "direct";
+      }
+    }
+    sid = ssGet(K_SID);
+    if (!sid) { sid = "v_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); ssSet(K_SID, sid); }
+    if (raw || !ssGet(K_SRC)) { ssSet(K_SRC, channel); ssSet(K_DETAIL, detail); }
+  }
+
+  function send(ev) {
+    try {
+      var body = JSON.stringify({ src: channel, detail: detail, event: ev, ua: navigator.userAgent, ref: document.referrer || "", url: location.href, sid: sid });
+      if (typeof fetch === "function") {
+        fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }).catch(function () {});
+        return;
+      }
+      if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain;charset=utf-8" })); return; }
+      (new Image()).src = ENDPOINT + "?src=" + encodeURIComponent(channel) + "&detail=" + encodeURIComponent(detail) + "&event=" + encodeURIComponent(ev) + "&sid=" + encodeURIComponent(sid) + "&url=" + encodeURIComponent(location.href) + "&ref=" + encodeURIComponent(document.referrer || "");
+    } catch (e) {}
+  }
+
+  init();
+  send("visit");
+
+  document.addEventListener("click", function (ev) {
+    try {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[onclick*="openMainDirect"]')) { send("view_table"); return; }
+      var a = t.closest("a[href]");
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("pf.kakao.com") >= 0) send("click_kakao");
+      else if (href.indexOf("tel:") === 0) send("click_call");
+    } catch (e) {}
+  }, true);
+})();
+</script>
+
 </body>
 </html>
