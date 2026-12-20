@@ -761,6 +761,84 @@
     padding: 0 4px;
   }
 
+  /* 이동통신 판매점 사전승낙서 안내 박스 */
+  .cert-box {
+    margin-top: 16px;
+    padding: 16px 16px 14px;
+    border-radius: 16px;
+    border: 1.5px solid var(--gold);
+    background: var(--surface);
+    box-shadow: 0 0 22px var(--gold-glow);
+  }
+  .cert-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--gold-border);
+  }
+  .cert-mark {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--gold);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .cert-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+  }
+  .cert-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .cert-rows {
+    display: grid;
+    gap: 6px;
+  }
+  .cert-row {
+    display: flex;
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .cert-row .k {
+    flex: none;
+    width: 76px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cert-row .v {
+    color: var(--white);
+    font-weight: 650;
+    word-break: keep-all;
+  }
+  .cert-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 12px 12px;
+    border-radius: 12px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
   /* Bottom Bar (Exact Byeolhae Buttons) */
   .bottom-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -1090,6 +1168,23 @@
       · 36개월 할부 · 중고폰 반납 · 제휴카드 · 상조 가입 조건 없음<br>
       · 부가서비스는 선택사항이며 개통 후 중도 해지 시 위약금·지원금 환수 조건 없음
     </div>
+
+    <section class="cert-box" id="cert-box" aria-label="이동통신 판매점 사전승낙서 (한국정보통신진흥협회 KAIT)">
+      <div class="cert-head">
+        <div class="cert-mark" aria-hidden="true">🛡️</div>
+        <div>
+          <div class="cert-title">이동통신 판매점 사전승낙서</div>
+          <div class="cert-sub">한국정보통신진흥협회 (KAIT) 등록 확인</div>
+        </div>
+      </div>
+      <div class="cert-rows">
+        <div class="cert-row"><span class="k">승낙번호</span><span class="v">PRE0000203576</span></div>
+        <div class="cert-row"><span class="k">상호</span><span class="v">휴대폰성지</span></div>
+        <div class="cert-row"><span class="k">사업자번호</span><span class="v">626-13-02867</span></div>
+        <div class="cert-row"><span class="k">주소</span><span class="v">충남 천안시 서북구 성성8로 14-62 102호</span></div>
+      </div>
+      <a class="cert-btn" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000203576&YN=1" target="_blank" rel="noopener" onclick="openCertFallback(event)">사전승낙서 확인하기 ↗</a>
+    </section>
   </div>
 
   <div class="bottom-bar">
