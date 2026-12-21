@@ -6,17 +6,86 @@
 <title>별해모바일 | 12/21 성성점 시세표</title>
 <style>
   :root {
-    --bg: #10213b;
-    --surface: #203754;
-    --surface-soft: rgba(32, 55, 84, 0.55);
-    --gold: #f4dc62;
-    --gold-muted: rgba(244, 220, 98, 0.81);
-    --gold-border: rgba(244, 220, 98, 0.376);
-    --gold-glow: rgba(244, 220, 98, 0.25);
-    --white: #f7f9fc;
-    --slate-border: #8393aa;
-    --muted: #b8c7dc;
-    --hot: #ff7b7b;
+    --bg: #f8f3ec;
+    --surface: #ffffff;
+    --surface-soft: #ffffff;
+    --gold: #174c34;
+    --gold-muted: #216345;
+    --gold-border: rgba(23, 76, 52, 0.18);
+    --gold-glow: rgba(23, 76, 52, 0.14);
+    --white: #1e2420;
+    --ink: #1e2420;
+    --slate-border: #dfd4c7;
+    --muted: #5c665f;
+    --hot: #c92a2a;
+  }
+  /* 🎄 크리스마스 테마 — 상단 가랜드 · 눈송이 · 배경 장식 · 산타 썰매 */
+  .xmas-garland {
+    height: 4px;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, #c92a2a 0 28px, #174c34 28px 56px, #d4a017 56px 76px);
+    position: fixed; top: 0; left: 0; z-index: 60;
+  }
+  .xmas-snow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden;
+  }
+  .xmas-flake {
+    position: absolute; top: -18px;
+    color: rgba(201, 42, 42, 0.22);
+    font-size: 13px;
+    animation: xmasFall linear infinite;
+  }
+  .xmas-flake.green { color: rgba(23, 76, 52, 0.22); }
+  .xmas-flake.gold { color: rgba(212, 160, 23, 0.35); }
+  @keyframes xmasFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.85; }
+    100% { transform: translateY(100vh) rotate(220deg); opacity: 0; }
+  }
+  .xmas-bg-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .xmas-deco {
+    position: absolute;
+    opacity: 0.62;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+    user-select: none;
+  }
+  .xmas-deco.santa { top: 22px; right: 8px; font-size: 64px; opacity: 0.72; transform: rotate(8deg); animation: xmasBob 4.2s ease-in-out infinite; }
+  .xmas-deco.tree-l { bottom: 8px; left: 4px; font-size: 80px; opacity: 0.68; }
+  .xmas-deco.tree-r { bottom: 10px; right: 6px; font-size: 70px; opacity: 0.62; }
+  .xmas-deco.snowman { bottom: 10px; left: 74px; font-size: 54px; opacity: 0.7; }
+  .xmas-deco.gift-1 { bottom: 10px; right: 70px; font-size: 44px; opacity: 0.72; transform: rotate(-10deg); }
+  .xmas-deco.gift-2 { top: 28px; left: 10px; font-size: 46px; opacity: 0.6; transform: rotate(-12deg); }
+  @keyframes xmasBob {
+    0%, 100% { transform: translateY(0) rotate(8deg); }
+    50% { transform: translateY(-6px) rotate(4deg); }
+  }
+  @media (max-width: 720px) {
+    .in-main .xmas-deco.santa, .in-main .xmas-deco.gift-2 { display: none; }
+  }
+  .xmas-sleigh {
+    position: absolute;
+    top: 28%;
+    right: -240px;
+    width: 190px;
+    height: 68px;
+    opacity: 0.9;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.14));
+    display: block;
+  }
+  .xmas-sleigh svg { width: 100%; height: 100%; display: block; }
+  @keyframes sleighGlide {
+    0% { transform: translateX(0) translateY(0) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); opacity: 0; }
+    8% { opacity: 0.9; }
+    50% { transform: translateX(-72vw) translateY(var(--sleigh-dy, -60px)) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); }
+    92% { opacity: 0.9; }
+    100% { transform: translateX(-148vw) translateY(var(--sleigh-dy2, -120px)) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); opacity: 0; }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -44,6 +113,8 @@
     max-width: 440px;
     text-align: center;
     animation: fadeIn .45s ease;
+    position: relative;
+    z-index: 2;
   }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -145,7 +216,7 @@
     margin: 0;
     font-size: 14.5px;
     font-weight: 850;
-    color: #ff5c5c;
+    color: #c92a2a;
     letter-spacing: -0.7px;
     line-height: 1.3;
     white-space: nowrap;
@@ -178,7 +249,7 @@
     padding: 5px 12px;
     border-radius: 999px;
     border: 1px solid var(--gold);
-    background: rgba(244, 220, 98, 0.14);
+    background: rgba(23, 76, 52, 0.08);
     color: var(--gold);
     font-size: 11px;
     font-weight: 800;
@@ -187,12 +258,12 @@
     text-decoration: none;
     white-space: nowrap;
     max-width: 100%;
-    box-shadow: 0 0 12px rgba(244, 220, 98, 0.18);
+    box-shadow: 0 0 12px rgba(23, 76, 52, 0.12);
   }
   .hero-cert-badge:active { opacity: 0.85; }
   @keyframes noticeFlash {
-    0%, 100% { color: #ff5c5c; text-shadow: 0 0 8px rgba(255, 92, 92, 0.55); opacity: 1; }
-    50% { color: #ffd4d4; text-shadow: 0 0 14px rgba(255, 92, 92, 0.95); opacity: 0.78; }
+    0%, 100% { color: #c92a2a; text-shadow: 0 0 8px rgba(201, 42, 42, 0.22); opacity: 1; }
+    50% { color: #e04a4a; text-shadow: 0 0 12px rgba(201, 42, 42, 0.32); opacity: 0.8; }
   }
   .hero-right {
     display: flex;
@@ -201,13 +272,25 @@
     gap: 6px;
     flex-shrink: 0;
   }
+  .hero-avatar-wrap { position: relative; display: inline-block; line-height: 0; }
+  .hero-santa-hat {
+    position: absolute;
+    top: -15px;
+    right: -13px;
+    width: 40px;
+    height: 36px;
+    transform: rotate(18deg);
+    filter: drop-shadow(0 3px 6px rgba(23, 76, 52, 0.25));
+    pointer-events: none;
+    z-index: 3;
+  }
   .hero-avatar {
     width: 104px;
     height: 104px;
     border-radius: 16px;
     border: 2px solid var(--gold);
     object-fit: cover;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 18px rgba(23, 76, 52, 0.22);
     flex-shrink: 0;
   }
   .btn-review {
@@ -244,12 +327,12 @@
     100% { left: 130%; }
   }
   @keyframes reviewPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(244, 220, 98, 0.45); }
-    50% { box-shadow: 0 0 14px 3px rgba(244, 220, 98, 0.75); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(23, 76, 52, 0.22); }
+    50% { box-shadow: 0 0 12px 3px rgba(23, 76, 52, 0.38); }
   }
   .click-badge {
     display: inline-block;
-    background: #ff4d4f;
+    background: #c92a2a;
     color: #fff;
     font-size: 9.5px;
     font-weight: 900;
@@ -305,7 +388,7 @@
     flex-shrink: 0;
   }
   .live-tag {
-    color: #ff4d4f;
+    color: #c92a2a;
     font-weight: 800;
     font-size: 13px;
     letter-spacing: 0.4px;
@@ -336,7 +419,7 @@
     overflow: hidden;
     border: 1px solid var(--gold-border);
     background: var(--surface);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(23, 76, 52, 0.12);
   }
   .store-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .store-slide.slide-avatar { width: 108px; }
@@ -460,7 +543,7 @@
   .bar-track {
     width: 240px;
     height: 4px;
-    background: var(--surface);
+    background: #e9e1d6;
     border-radius: 999px;
     margin: 22px auto 0;
     overflow: hidden;
@@ -475,10 +558,11 @@
   /* Main Table View */
   #main-view {
     min-height: 100vh;
-    background: var(--bg);
+    background: transparent;
     padding-bottom: 96px;
+    position: relative;
   }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 2; }
   .header {
     padding: 18px 0 14px;
     border-bottom: 1px solid var(--gold-border);
@@ -528,7 +612,7 @@
     flex: 0 0 auto; width: 96px; height: 152px; border-radius: 12px;
     overflow: hidden; border: 1px solid var(--gold-border);
     background: var(--surface); display: block;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(23, 76, 52, 0.12);
   }
   .review-slide img {
     width: 100%; height: 100%; object-fit: cover; display: block;
@@ -551,14 +635,14 @@
     animation: guideFlash 1.5s ease-in-out infinite;
   }
   .flash-guide .red-click {
-    color: #ff4d4f;
+    color: #c92a2a;
     font-weight: 900;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
   @keyframes guideFlash {
-    0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(244, 220, 98, 0.45); }
-    50% { opacity: 0.72; text-shadow: 0 0 14px rgba(244, 220, 98, 0.85); }
+    0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(23, 76, 52, 0.10); }
+    50% { opacity: 0.72; text-shadow: 0 0 14px rgba(23, 76, 52, 0.28); }
   }
   .controls { padding: 8px 0 16px; display: flex; flex-direction: column; gap: 10px; }
   .seg {
@@ -630,8 +714,8 @@
     color: var(--gold);
   }
   .addon-info-box {
-    background: rgba(244, 220, 98, 0.10);
-    border: 1px solid rgba(244, 220, 98, 0.42);
+    background: rgba(23, 76, 52, 0.06);
+    border: 1px solid rgba(23, 76, 52, 0.30);
     border-radius: 8px;
     padding: 3px 9px;
     font-size: 10.5px;
@@ -682,7 +766,7 @@
     gap: 10px;
     font-size: 12px;
     padding: 5px 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom: 1px solid rgba(23, 76, 52, 0.12);
   }
   .info-kv:last-child { border-bottom: none; }
   .info-k { color: var(--muted); flex-shrink: 0; }
@@ -692,16 +776,16 @@
   .ins-block { margin-top: 14px; }
   .ins-table-title { font-size: 13px; font-weight: 700; color: var(--gold); margin: 0 0 8px; }
   .ins-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .ins-table th, .ins-table td { padding: 6px 3px; text-align: center; vertical-align: middle; border-bottom: 1px solid rgba(244, 220, 98, 0.14); }
-  .ins-table thead th { font-size: 10.5px; font-weight: 700; color: var(--gold); background: rgba(16, 33, 59, 0.6); line-height: 1.3; }
+  .ins-table th, .ins-table td { padding: 6px 3px; text-align: center; vertical-align: middle; border-bottom: 1px solid #e2dcd2; }
+  .ins-table thead th { font-size: 10.5px; font-weight: 700; color: var(--gold); background: #eaf1ec; line-height: 1.3; }
   .ins-table thead th small { display: block; font-size: 8.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
-  .ins-table thead th.ins-h-SK { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
-  .ins-table thead th.ins-h-KT { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-  .ins-table thead th.ins-h-LG { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
+  .ins-table thead th.ins-h-SK { background: #dfeafc; color: #1d4ed8; }
+  .ins-table thead th.ins-h-KT { background: #fbe2e2; color: #c92626; }
+  .ins-table thead th.ins-h-LG { background: #fbe0ee; color: #be185d; }
   .ins-table td.ins-model { text-align: left; padding-left: 4px; font-size: 10.5px; font-weight: 650; color: var(--white); line-height: 1.25; word-break: keep-all; }
-  .ins-table td.ins-c-SK { background: rgba(59, 130, 246, 0.10); }
-  .ins-table td.ins-c-KT { background: rgba(239, 68, 68, 0.09); }
-  .ins-table td.ins-c-LG { background: rgba(236, 72, 153, 0.09); }
+  .ins-table td.ins-c-SK { background: #f2f7fe; }
+  .ins-table td.ins-c-KT { background: #fef5f5; }
+  .ins-table td.ins-c-LG { background: #fef4f9; }
   .ins-nm { display: block; font-size: 9px; color: var(--gold-muted); line-height: 1.25; word-break: keep-all; }
   .ins-fee { display: block; font-size: 10.5px; font-weight: 750; color: var(--white); margin-top: 2px; }
   .ins-note { font-size: 10px; color: var(--muted); line-height: 1.55; margin-top: 8px; word-break: keep-all; }
@@ -713,47 +797,73 @@
   /* Table */
   .table-card {
     background: var(--surface-soft);
-    border: 1px solid var(--gold-border);
-    border-radius: 20px;
+    border: 1.5px solid rgba(23, 76, 52, 0.35);
+    border-radius: 16px;
     overflow: hidden;
+    box-shadow: 0 2px 10px rgba(23, 76, 52, 0.06);
   }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th, td { padding: 10px 3px; text-align: center; border-bottom: 1px solid rgba(244, 220, 98, 0.14); }
-  thead th { font-size: 12px; font-weight: 700; color: var(--gold); background: rgba(16, 33, 59, 0.6); }
-  .th-model { width: 30%; text-align: left; padding-left: 12px; color: var(--gold-muted); }
-  .subhead th { font-size: 9.5px; font-weight: 600; letter-spacing: -0.6px; white-space: nowrap; color: var(--muted); padding: 5px 1px 8px; border-bottom: 1px solid var(--gold-border); }
-  thead th.col-SK { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
-  thead th.col-KT { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-  thead th.col-LG { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
-  .subhead th.col-SK { background: rgba(59, 130, 246, 0.16); color: #bfdbfe; }
-  .subhead th.col-KT { background: rgba(239, 68, 68, 0.14); color: #fecaca; }
-  .subhead th.col-LG { background: rgba(236, 72, 153, 0.14); color: #fbcfe8; }
-  td.col-SK { background: rgba(59, 130, 246, 0.10); }
-  td.col-KT { background: rgba(239, 68, 68, 0.09); }
-  td.col-LG { background: rgba(236, 72, 153, 0.09); }
+  th, td {
+    padding: 10px 3px;
+    text-align: center;
+    border-bottom: 1px solid #d8d0c4;
+    border-right: 1px solid #ece5da;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tbody tr:last-child td { border-bottom: none; }
+  thead th {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    background: #eaf1ec;
+    border-bottom: 1px solid #c4d1c9;
+  }
+  .th-model { width: 30%; text-align: left; padding-left: 12px; color: var(--gold); border-right: 1.5px solid #b8c6bd; }
+  .subhead th {
+    font-size: 9.5px;
+    font-weight: 650;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
+    color: #3f4a43;
+    background: #f4f7f5;
+    padding: 6px 1px 7px;
+    border-bottom: 1.5px solid rgba(23, 76, 52, 0.35);
+  }
+  thead th.col-SK { background: #dfeafc; color: #1d4ed8; }
+  thead th.col-KT { background: #fbe2e2; color: #c92626; }
+  thead th.col-LG { background: #fbe0ee; color: #be185d; }
+  .subhead th.col-SK { background: #edf3fe; color: #1e40af; }
+  .subhead th.col-KT { background: #fdf0f0; color: #b91c1c; }
+  .subhead th.col-LG { background: #fdf0f7; color: #9d174d; }
+  td.col-SK { background: #f2f7fe; }
+  td.col-KT { background: #fef5f5; }
+  td.col-LG { background: #fef4f9; }
   .cat-row td {
     text-align: left;
-    padding: 10px 12px 6px;
+    padding: 9px 12px 7px;
     font-size: 12px;
-    font-weight: 750;
+    font-weight: 800;
     color: var(--gold);
-    background: rgba(244, 220, 98, 0.06);
+    background: rgba(23, 76, 52, 0.09);
+    border-top: 1px solid rgba(23, 76, 52, 0.25);
+    border-bottom: 1.5px solid rgba(23, 76, 52, 0.28);
+    border-right: none;
   }
-  .model-cell { text-align: left; padding-left: 12px; }
+  .model-cell { text-align: left; padding-left: 12px; border-right: 1.5px solid #b8c6bd; }
   .m-name { font-size: 13px; font-weight: 650; color: var(--white); display: block; word-break: keep-all; }
   .m-sub { font-size: 11px; color: var(--muted); }
   .p-cell { cursor: pointer; transition: background .12s; }
-  .p-cell:hover { background: rgba(244, 220, 98, 0.12); }
+  .p-cell:hover { background: rgba(23, 76, 52, 0.08); }
   .p-val { font-size: 15px; font-weight: 700; color: var(--white); display: block; line-height: 1.2; }
   .p-val.hot { color: var(--gold); font-weight: 850; }
   .p-val.good70 { font-size: 15.5px; font-weight: 800; color: var(--gold); }
-  .p-val.hot70 { font-size: 17px; font-weight: 850; color: #ff4d4f; }
-  .p-val.na { color: rgba(184, 199, 220, 0.35); font-size: 11px; font-weight: 500; }
+  .p-val.hot70 { font-size: 17px; font-weight: 850; color: var(--hot); }
+  .p-val.na { color: rgba(92, 102, 95, 0.45); font-size: 11px; font-weight: 500; }
   .hot-badge {
     display: inline-block;
     font-size: 8.5px;
     font-weight: 900;
-    color: #ff4d4f;
+    color: var(--hot);
     letter-spacing: 0.2px;
     line-height: 1;
     margin-bottom: 1px;
@@ -763,15 +873,24 @@
     display: inline-block;
     font-size: 8.5px;
     font-weight: 900;
-    color: #34d399;
+    color: #059669;
     letter-spacing: 0.2px;
     line-height: 1;
     margin-bottom: 1px;
   }
   @keyframes hotFlash {
-    0%, 100% { color: #ff4d4f; text-shadow: 0 0 6px rgba(255, 77, 79, 0.8); opacity: 1; }
-    50% { color: #ffb3b3; text-shadow: 0 0 12px rgba(255, 77, 79, 1); opacity: 0.65; }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.94); }
   }
+
+  /* 키즈폰 시세표 */
+  .kids-section { margin-top: 24px; }
+  .kids-head { text-align: center; margin: 0 0 10px; }
+  .kids-title { font-size: 19px; font-weight: 850; color: var(--gold); margin: 0 0 4px; letter-spacing: -0.5px; }
+  .kids-sub { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.45; word-break: keep-all; }
+  .kids-ph { display: block; font-size: 10.5px; font-weight: 650; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .kids-empty-row td { padding-top: 14px; padding-bottom: 14px; vertical-align: middle; }
+  .kids-note { margin: 8px 4px 0; font-size: 11.5px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
 
   .footnote {
     margin-top: 18px;
@@ -784,8 +903,9 @@
   /* Bottom Bar (Exact Byeolhae Buttons) */
   .bottom-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    background: rgba(16, 33, 59, 0.95); backdrop-filter: blur(10px);
+    background: rgba(248, 243, 236, 0.96); backdrop-filter: blur(10px);
     border-top: 1px solid var(--gold-border); padding: 10px 16px;
+    box-shadow: 0 -4px 16px rgba(23, 76, 52, 0.10);
   }
   .bottom-inner {
     max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
@@ -800,7 +920,7 @@
 
   /* Byeolhae Detail Modal */
   .modal-backdrop {
-    position: fixed; inset: 0; z-index: 60; background: rgba(7, 15, 29, 0.78);
+    position: fixed; inset: 0; z-index: 60; background: rgba(15, 28, 21, 0.62);
     display: none; align-items: flex-end; justify-content: center;
   }
   .modal-backdrop.open { display: flex; }
@@ -818,9 +938,9 @@
   .bh-meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
   .bh-circle {
     width: 164px; height: 164px; margin: 0 auto 8px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(244, 220, 98, 0.16) 0%, rgba(16, 33, 59, 0.9) 75%);
+    background: radial-gradient(circle, #ffffff 0%, #e6f0e8 78%);
     border: 2px solid var(--gold);
-    box-shadow: 0 0 36px var(--gold-glow);
+    box-shadow: 0 0 28px var(--gold-glow);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   .bh-circle small { font-size: 11px; color: var(--muted); }
@@ -853,6 +973,75 @@
 </style>
 </head>
 <body>
+<div class="xmas-garland" aria-hidden="true"></div>
+<div class="xmas-bg-decor" aria-hidden="true">
+  <div class="xmas-sleigh" aria-hidden="true">
+    <svg viewBox="0 0 220 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Reins -->
+      <path d="M36 42 Q85 48 124 44" stroke="#b45309" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <!-- Front Reindeer (facing left) -->
+      <g transform="translate(8, 22)">
+        <ellipse cx="26" cy="26" rx="13" ry="8" fill="#8b5a2b"/>
+        <path d="M18 32 L14 45 M22 33 L21 45 M31 33 L33 45 M35 32 L40 44" stroke="#6d431d" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="15" cy="18" rx="6.5" ry="5" fill="#8b5a2b"/>
+        <circle cx="9" cy="18" r="2.4" fill="#ef4444"/>
+        <path d="M16 13 L13 5 M13 8 L10 6 M18 13 L21 6" stroke="#5c3a1a" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="14" cy="17" r="1" fill="#111"/>
+      </g>
+      <!-- Second Reindeer (facing left) -->
+      <g transform="translate(52, 24)">
+        <ellipse cx="26" cy="26" rx="13" ry="8" fill="#9c6633"/>
+        <path d="M18 32 L14 45 M22 33 L21 45 M31 33 L33 45 M35 32 L40 44" stroke="#754922" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="15" cy="18" rx="6.5" ry="5" fill="#9c6633"/>
+        <circle cx="9" cy="18" r="2.2" fill="#ef4444"/>
+        <path d="M16 13 L13 5 M13 8 L10 6 M18 13 L21 6" stroke="#5c3a1a" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="14" cy="17" r="1" fill="#111"/>
+      </g>
+      <!-- Gift Sack behind Santa -->
+      <ellipse cx="176" cy="40" rx="14" ry="13" fill="#174c34"/>
+      <rect x="166" y="25" width="12" height="10" rx="2" fill="#f59e0b"/>
+      <path d="M172 25 V35 M166 30 H178" stroke="#c92a2a" stroke-width="1.8"/>
+      <!-- Full-body Santa sitting inside sleigh -->
+      <g transform="translate(132, 14)">
+        <!-- Red Coat Body -->
+        <path d="M10 24 C10 18, 28 18, 30 28 L30 40 H8 Z" fill="#dc2626"/>
+        <!-- White Trim & Belt -->
+        <rect x="8" y="32" width="22" height="3.5" fill="#1f2937"/>
+        <rect x="15" y="31.5" width="5" height="4.5" rx="0.8" fill="#fbbf24"/>
+        <!-- Arm holding reins -->
+        <path d="M12 25 L3 30" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="2" cy="30" r="2.6" fill="#ffffff"/>
+        <!-- Head & Beard -->
+        <circle cx="19" cy="15" r="7" fill="#fde68a"/>
+        <path d="M12 16 C12 24, 26 24, 26 16 Z" fill="#ffffff"/>
+        <circle cx="16.5" cy="14" r="1" fill="#111"/>
+        <!-- Santa Hat -->
+        <path d="M12 12 C14 3, 25 2, 30 9 L26 13 Z" fill="#dc2626"/>
+        <rect x="11" y="10" width="16" height="4" rx="2" fill="#ffffff"/>
+        <circle cx="30" cy="9" r="2.6" fill="#ffffff"/>
+      </g>
+      <!-- Sleigh Body & Runners -->
+      <path d="M116 44 C118 58, 128 62, 142 62 H186 C196 62, 202 52, 200 38 C193 38, 190 46, 182 46 H134 C126 46, 122 40, 116 44 Z" fill="#c92a2a" stroke="#fbbf24" stroke-width="2"/>
+      <path d="M108 66 C112 72, 120 72, 126 68 H194 C202 68, 206 64, 206 60" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+      <path d="M136 62 V68 M176 62 V68" stroke="#d4a017" stroke-width="2.5"/>
+    </svg>
+  </div>
+  <span class="xmas-deco santa">🎅</span>
+  <span class="xmas-deco gift-2">🎁</span>
+  <span class="xmas-deco tree-l">🎄</span>
+  <span class="xmas-deco snowman">⛄</span>
+  <span class="xmas-deco gift-1">🎁</span>
+  <span class="xmas-deco tree-r">🎄</span>
+</div>
+<div class="xmas-snow" aria-hidden="true">
+  <span class="xmas-flake" style="left:6%;animation-duration:9s;animation-delay:0s;">❄</span>
+  <span class="xmas-flake green" style="left:18%;animation-duration:12s;animation-delay:2s;">✦</span>
+  <span class="xmas-flake gold" style="left:31%;animation-duration:10s;animation-delay:1s;">❄</span>
+  <span class="xmas-flake" style="left:47%;animation-duration:11s;animation-delay:3.5s;">✦</span>
+  <span class="xmas-flake green" style="left:62%;animation-duration:9.5s;animation-delay:0.8s;">❄</span>
+  <span class="xmas-flake gold" style="left:78%;animation-duration:13s;animation-delay:2.5s;">✦</span>
+  <span class="xmas-flake" style="left:90%;animation-duration:10.5s;animation-delay:1.7s;">❄</span>
+</div>
 
 <!-- 1. Intro -->
 <section id="step-intro" class="stage">
@@ -866,7 +1055,15 @@
         <p class="hero-subnotice">매장에 사람이 많은 이유는 항상 있습니다!</p>
       </div>
       <div class="hero-right">
-        <img src="avatar.jpg" alt="별해모바일" class="hero-avatar">
+        <span class="hero-avatar-wrap">
+          <svg class="hero-santa-hat" viewBox="0 0 64 56" aria-hidden="true">
+            <path d="M12 40 C16 14, 38 6, 52 16 C44 19, 44 30, 48 40 Z" fill="#d92626"/>
+            <path d="M12 40 C18 22, 32 13, 44 14 C34 17, 29 27, 26 40 Z" fill="#ef4444"/>
+            <rect x="6" y="37" width="46" height="12" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
+            <circle cx="53" cy="18" r="6.5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
+          </svg>
+          <img src="avatar.jpg" alt="별해모바일" class="hero-avatar">
+        </span>
         <a class="btn-review" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank">실시간 후기 확인<span class="click-badge">CLICK!</span></a>
       </div>
     </div>
@@ -973,7 +1170,7 @@
         <div class="header-address">📍 충청남도 천안시 성성8로 14-62 휴대폰성지</div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
-        <a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000203576&YN=1" target="_blank" onclick="openCertFallback(event)" style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;border:1px solid var(--gold);background:rgba(244,220,98,0.14);color:var(--gold);font-size:11.5px;font-weight:750;text-decoration:none;white-space:nowrap;">🛡️ 판매점 사전승낙서 ↗</a>
+        <a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000203576&YN=1" target="_blank" onclick="openCertFallback(event)" style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;border:1px solid var(--gold);background:rgba(23,76,52,0.08);color:var(--gold);font-size:11.5px;font-weight:750;text-decoration:none;white-space:nowrap;">🛡️ 판매점 사전승낙서 ↗</a>
         <div class="header-pill" style="font-size:10.5px;padding:3px 9px;">12월 21일 성성점 시세</div>
       </div>
     </header>
@@ -1106,6 +1303,32 @@
       </table>
     </div>
 
+    <section class="kids-section" id="kids-section" aria-label="키즈폰 시세표">
+      <div class="kids-head">
+        <h2 class="kids-title">🎄 키즈폰 시세표</h2>
+        <p class="kids-sub">SKT · KT · LG U+ 통신사별 키즈폰 · 만 13세 미만은 법정대리인(보호자) 동의 후 개통</p>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th class="th-model" rowspan="2">기종</th>
+              <th class="col-SK" colspan="2">SKT</th>
+              <th class="col-KT" colspan="2">KT</th>
+              <th class="col-LG" colspan="2">LG U+</th>
+            </tr>
+            <tr class="subhead">
+              <th class="col-SK">통신사이동</th><th class="col-SK">기기변경</th>
+              <th class="col-KT">통신사이동</th><th class="col-KT">기기변경</th>
+              <th class="col-LG">통신사이동</th><th class="col-LG">기기변경</th>
+            </tr>
+          </thead>
+          <tbody id="kids-table-body"></tbody>
+        </table>
+      </div>
+      <p class="kids-note">· 만 13세 미만 아동의 휴대폰 개통은 법정대리인(보호자) 동의가 필요합니다.<br>· 키즈폰 요금제·모델별 상세 조건은 상담 시 안내드립니다.</p>
+    </section>
+
     <div class="footnote">
       · 천안 성성동 별해모바일 (정식 상호: 휴대폰성지 · 사업자 626-13-02867 · 승낙번호 PRE0000203576)<br>
       · 36개월 할부 · 중고폰 반납 · 제휴카드 · 상조 가입 조건 없음<br>
@@ -1156,7 +1379,7 @@
     </div>
     <div style="display:flex;gap:8px;">
       <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 카톡 문의</a>
-      <a class="btn-gold" href="tel:01047681677" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;background:#1a2b49;color:var(--gold);border:1px solid var(--gold-border);">📞 전화하기</a>
+      <a class="btn-gold" href="tel:01047681677" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--gold);border:1px solid var(--gold-border);">📞 전화하기</a>
     </div>
   </div>
 </div>
@@ -1302,7 +1525,31 @@ const tickerEl = document.getElementById("ticker-list");
   tickerEl.appendChild(div);
 });
 
+const sleighEl = document.querySelector(".xmas-sleigh");
+function startSleighFlight() {
+  if (!sleighEl) return;
+  sleighEl.style.animation = "none";
+  void sleighEl.offsetWidth;
+  const topPct = 12 + Math.floor(Math.random() * 64);
+  const endDy = Math.round(Math.random() * 440 - 220);
+  const midDy = Math.round(endDy * 0.5 + (Math.random() * 36 - 18));
+  const rotDeg = (-endDy / 14).toFixed(1) + "deg";
+  const scale = (0.78 + Math.random() * 0.38).toFixed(2);
+  const dur = (8.5 + Math.random() * 4.0).toFixed(1) + "s";
+  sleighEl.style.top = topPct + "%";
+  sleighEl.style.setProperty("--sleigh-dy", midDy + "px");
+  sleighEl.style.setProperty("--sleigh-dy2", endDy + "px");
+  sleighEl.style.setProperty("--sleigh-rot", rotDeg);
+  sleighEl.style.setProperty("--sleigh-scale", scale);
+  sleighEl.style.animation = `sleighGlide ${dur} linear 1 forwards`;
+}
+if (sleighEl) {
+  startSleighFlight();
+  sleighEl.addEventListener("animationend", startSleighFlight);
+}
+
 function goStep(name) {
+  document.body.classList.toggle("in-main", name === "main");
   ["step-intro", "step-question", "step-loading", "main-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
   if (name === "main") document.getElementById("main-view").classList.remove("hidden");
   else document.getElementById("step-" + name).classList.remove("hidden");
@@ -1431,10 +1678,47 @@ const MODELS = [
   {"cat": "실속폰", "name": "갤럭시 퀀텀7", "sub": "128G", "msrp": 72, "pub": {"SK": [36, 36], "KT": [0, 0], "LG": [0, 0]}, "SK": [-31, 13], "KT": [null, null], "LG": [null, null]}
 ];
 
+// ── 키즈폰 시세표 데이터 ──────────────────────────────────────────────
+// 단가가 확인된 키즈폰 모델을 아래 배열에 채우면 표가 자동으로 그려집니다.
+// 형식은 MODELS와 동일: { "name": "모델명", "sub": "용량", "msrp": 출고가(만원), "SK": [통신사이동, 기기변경], "KT": [...], "LG": [...] }
+// 통신사별 값이 없으면 null (표에 "-" 표시). 지금은 키즈폰 단가 자료가 없어 빈 배열입니다.
+const KIDS_MODELS = [];
+
+function renderKidsTable() {
+  const tbody = document.getElementById("kids-table-body");
+  if (!tbody) return;
+  if (!KIDS_MODELS.length) {
+    const ph = `<span class="kids-ph">모델·단가 업데이트 예정<br>(상담 문의)</span>`;
+    tbody.innerHTML = `<tr class="kids-empty-row">
+      <td class="model-cell"><span class="m-name">키즈폰 모델</span><span class="m-sub">업데이트 예정</span></td>
+      <td colspan="2" class="col-SK">${ph}</td>
+      <td colspan="2" class="col-KT">${ph}</td>
+      <td colspan="2" class="col-LG">${ph}</td>
+    </tr>`;
+    return;
+  }
+  tbody.innerHTML = KIDS_MODELS.map(m => {
+    let html = `<td class="model-cell"><span class="m-name">${m.name}</span><span class="m-sub">${m.sub || ""}</span></td>`;
+    ["SK", "KT", "LG"].forEach(c => {
+      [0, 1].forEach(typeIdx => {
+        const base = (m[c] && m[c][typeIdx] !== undefined) ? m[c][typeIdx] : null;
+        if (base === null) { html += `<td class="p-cell col-${c}"><span class="p-val na">-</span></td>`; return; }
+        const isHot80 = m.msrp && base <= m.msrp * 0.20;
+        const isGood70 = m.msrp && !isHot80 && base <= m.msrp * 0.30;
+        const cls = (base <= 0 ? "hot " : "") + (isHot80 ? "hot70" : isGood70 ? "good70" : "");
+        const badgeHtml = isHot80 ? `<span class="hot-badge">HOT⚡</span>` : (isGood70 ? `<span class="good-badge">good</span>` : "");
+        html += `<td class="p-cell col-${c}">${badgeHtml}<span class="p-val ${cls}">${base}</span></td>`;
+      });
+    });
+    return `<tr>${html}</tr>`;
+  }).join("");
+}
+
 let state = { tier: "high", carrier: "ALL", useAddons: true, activeItem: null };
 function getAddonPenalty(carrier) { return CARRIER_META[carrier].addons.reduce((s, a) => s + a.penalty, 0); }
 
 function renderTable() {
+  renderKidsTable();
   const t = TIERS[state.tier];
   ["SK", "KT", "LG"].forEach(c => { document.getElementById("plan-" + c).textContent = Math.floor(t.plans[c].fee / 1000) + "K"; });
   const tbody = document.getElementById("table-body");
