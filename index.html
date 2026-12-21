@@ -582,14 +582,71 @@
     justify-content: space-between;
     align-items: center;
   }
-  .header-brand-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .header-brand-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .header-address {
     font-size: 11px;
     color: var(--muted);
     font-weight: 500;
     letter-spacing: -0.2px;
   }
-  .header-brand { font-size: 17px; font-weight: 750; color: var(--gold); }
+  .header-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 17px; font-weight: 750; color: var(--gold); }
+  .header-home-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: -6px;
+    padding: 4px 9px 4px 5px;
+    border: 1px solid var(--gold-border);
+    border-radius: 999px;
+    background: rgba(244, 220, 98, 0.08);
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .header-home-btn::after {
+    content: "";
+    position: absolute;
+    inset: -7px -2px;
+  }
+  .header-home-btn:hover, .header-home-btn:focus-visible {
+    background: rgba(244, 220, 98, 0.16);
+    border-color: var(--gold);
+  }
+  .header-home-btn:active {
+    background: rgba(244, 220, 98, 0.26);
+    transform: scale(0.96);
+  }
+  .header-logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--gold);
+    display: block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+  .header-home-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(244, 220, 98, 0.2);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .header-brand-sub { font-size: 12.5px; font-weight: 600; color: var(--gold-muted); }
   .header-pill {
     font-size: 12px;
     color: var(--gold);
@@ -1151,7 +1208,14 @@
   <div class="wrap">
     <header class="header">
       <div class="header-brand-wrap">
-        <div class="header-brand">별해모바일 <span style="font-size:12.5px;font-weight:600;color:var(--gold-muted);">· 상호: 휴대폰성지</span></div>
+        <div class="header-brand">
+          <button type="button" class="header-home-btn" onclick="goIntroHome()" aria-label="별해모바일 첫 화면으로 이동">
+            <img src="avatar.jpg?v=4" alt="" class="header-logo">
+            <span>별해모바일</span>
+            <span class="header-home-arrow" aria-hidden="true">←</span>
+          </button>
+          <span class="header-brand-sub">· 상호: 휴대폰성지</span>
+        </div>
         <div class="header-address">📍 충청남도 천안시 성성8로 14-62 휴대폰성지</div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
@@ -1538,6 +1602,11 @@ function goStep(name) {
   ["step-intro", "step-question", "step-loading", "main-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
   if (name === "main") document.getElementById("main-view").classList.remove("hidden");
   else document.getElementById("step-" + name).classList.remove("hidden");
+}
+
+function goIntroHome() {
+  goStep("intro");
+  window.scrollTo(0, 0);
 }
 
 function openMainDirect() {
