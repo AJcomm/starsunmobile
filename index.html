@@ -1362,20 +1362,20 @@
           <thead>
             <tr>
               <th class="th-model" rowspan="2">기종</th>
-              <th class="col-SK" colspan="2">SKT</th>
-              <th class="col-KT" colspan="2">KT</th>
-              <th class="col-LG" colspan="2">LG U+</th>
+              <th class="col-SK">SKT</th>
+              <th class="col-KT">KT</th>
+              <th class="col-LG">LG U+</th>
             </tr>
             <tr class="subhead">
-              <th class="col-SK">통신사이동</th><th class="col-SK">기기변경</th>
-              <th class="col-KT">통신사이동</th><th class="col-KT">기기변경</th>
-              <th class="col-LG">통신사이동</th><th class="col-LG">기기변경</th>
+              <th class="col-SK">010 신규(선약)</th>
+              <th class="col-KT">010 신규(선약)</th>
+              <th class="col-LG">010 신규(선약)</th>
             </tr>
           </thead>
           <tbody id="kids-table-body"></tbody>
         </table>
       </div>
-      <p class="kids-note">· 만 13세 미만 아동의 휴대폰 개통은 법정대리인(보호자) 동의가 필요합니다.<br>· 키즈폰 요금제·모델별 상세 조건은 상담 시 안내드립니다.</p>
+      <p class="kids-note">· 010 신규 · 선택약정(선약) 기준 가격입니다.<br>· 만 13세 미만 아동의 휴대폰 개통은 법정대리인(보호자) 동의가 필요합니다.<br>· 키즈폰 요금제·모델별 상세 조건은 상담 시 안내드립니다.</p>
     </section>
 
     <div class="footnote">
@@ -1748,10 +1748,11 @@ const MODELS = [
 ];
 
 // ── 키즈폰 시세표 데이터 ──────────────────────────────────────────────
-// 단가가 확인된 키즈폰 모델을 아래 배열에 채우면 표가 자동으로 그려집니다.
-// 형식은 MODELS와 동일: { "name": "모델명", "sub": "용량", "msrp": 출고가(만원), "SK": [통신사이동, 기기변경], "KT": [...], "LG": [...] }
-// 통신사별 값이 없으면 null (표에 "-" 표시). 지금은 키즈폰 단가 자료가 없어 빈 배열입니다.
-const KIDS_MODELS = [];
+// 키즈폰 010 신규 · 선택약정(선약) 기준 판매가(만원). 통신사별 값이 없으면 null (표에 "-" 표시).
+const KIDS_MODELS = [
+  { "name": "A175 zem", "sub": "", "msrp": 35, "SK": -18, "KT": -6, "LG": -24 },
+  { "name": "A185 zem", "sub": "", "msrp": 45, "SK": -8, "KT": 0, "LG": null }
+];
 
 function renderKidsTable() {
   const tbody = document.getElementById("kids-table-body");
@@ -1760,24 +1761,22 @@ function renderKidsTable() {
     const ph = `<span class="kids-ph">모델·단가 업데이트 예정<br>(상담 문의)</span>`;
     tbody.innerHTML = `<tr class="kids-empty-row">
       <td class="model-cell"><span class="m-name">키즈폰 모델</span><span class="m-sub">업데이트 예정</span></td>
-      <td colspan="2" class="col-SK">${ph}</td>
-      <td colspan="2" class="col-KT">${ph}</td>
-      <td colspan="2" class="col-LG">${ph}</td>
+      <td class="col-SK">${ph}</td>
+      <td class="col-KT">${ph}</td>
+      <td class="col-LG">${ph}</td>
     </tr>`;
     return;
   }
   tbody.innerHTML = KIDS_MODELS.map(m => {
     let html = `<td class="model-cell"><span class="m-name">${m.name}</span><span class="m-sub">${m.sub || ""}</span></td>`;
     ["SK", "KT", "LG"].forEach(c => {
-      [0, 1].forEach(typeIdx => {
-        const base = (m[c] && m[c][typeIdx] !== undefined) ? m[c][typeIdx] : null;
-        if (base === null) { html += `<td class="p-cell col-${c}"><span class="p-val na">-</span></td>`; return; }
-        const isHot80 = m.msrp && base <= m.msrp * 0.20;
-        const isGood70 = m.msrp && !isHot80 && base <= m.msrp * 0.30;
-        const cls = (base <= 0 ? "hot " : "") + (isHot80 ? "hot70" : isGood70 ? "good70" : "");
-        const badgeHtml = isHot80 ? `<span class="hot-badge">HOT⚡</span>` : (isGood70 ? `<span class="good-badge">good</span>` : "");
-        html += `<td class="p-cell col-${c}">${badgeHtml}<span class="p-val ${cls}">${base}</span></td>`;
-      });
+      const base = (m[c] !== undefined && m[c] !== null) ? m[c] : null;
+      if (base === null) { html += `<td class="p-cell col-${c}"><span class="p-val na">-</span></td>`; return; }
+      const isHot80 = m.msrp && base <= m.msrp * 0.20;
+      const isGood70 = m.msrp && !isHot80 && base <= m.msrp * 0.30;
+      const cls = (base <= 0 ? "hot " : "") + (isHot80 ? "hot70" : isGood70 ? "good70" : "");
+      const badgeHtml = isHot80 ? `<span class="hot-badge">HOT⚡</span>` : (isGood70 ? `<span class="good-badge">good</span>` : "");
+      html += `<td class="p-cell col-${c}">${badgeHtml}<span class="p-val ${cls}">${base}</span></td>`;
     });
     return `<tr>${html}</tr>`;
   }).join("");
