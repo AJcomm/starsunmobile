@@ -934,6 +934,16 @@
   .kids-ph { display: block; font-size: 10.5px; font-weight: 650; color: var(--muted); line-height: 1.45; word-break: keep-all; }
   .kids-empty-row td { padding-top: 14px; padding-bottom: 14px; vertical-align: middle; }
   .kids-note { margin: 8px 4px 0; font-size: 11.5px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+  .kids-chars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 10px; }
+  .kids-char-card { background: #ffffff; border: 1px solid #d9e2ee; border-radius: 14px; padding: 8px 8px 7px; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(7, 15, 29, 0.18); min-width: 0; }
+  .kids-char-img { width: 100%; height: 124px; max-height: 130px; object-fit: contain; display: block; }
+  .kids-char-label { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .kids-char-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.35; color: #ffffff; letter-spacing: -0.1px; white-space: nowrap; }
+  .kids-char-badge.sk { background: #dc2626; }
+  .kids-char-badge.kt { background: #1f2937; }
+  .kids-char-badge.lg { background: #db2777; }
+  .kids-char-name { font-size: 11.5px; font-weight: 750; color: #1a2b49; letter-spacing: -0.2px; }
+  @media (max-width: 520px) { .kids-chars { grid-template-columns: repeat(2, 1fr); } }
 
   .footnote {
     margin-top: 18px;
@@ -1313,6 +1323,50 @@
       </div>
     </div>
 
+    <section class="kids-section" id="kids-section" aria-label="키즈폰 시세표">
+      <div class="kids-head">
+        <h2 class="kids-title">🎄 키즈폰 시세표</h2>
+        <p class="kids-sub">SKT · KT · LG U+ 통신사별 키즈폰 · 만 13세 미만은 법정대리인(보호자) 동의 후 개통</p>
+      </div>
+      <div class="kids-chars" aria-label="통신사별 키즈폰 캐릭터 라인업">
+        <div class="kids-char-card">
+          <img class="kids-char-img" src="./assets/kids_sk.jpg" alt="SKT 키즈폰 파이리" loading="lazy">
+          <div class="kids-char-label"><span class="kids-char-badge sk">SKT</span><span class="kids-char-name">파이리</span></div>
+        </div>
+        <div class="kids-char-card">
+          <img class="kids-char-img" src="./assets/kids_sk_zem.jpg" alt="SKT 키즈폰 ZEM" loading="lazy">
+          <div class="kids-char-label"><span class="kids-char-badge sk">SKT</span><span class="kids-char-name">ZEM</span></div>
+        </div>
+        <div class="kids-char-card">
+          <img class="kids-char-img" src="./assets/kids_kt.jpg" alt="KT 키즈폰 산리오" loading="lazy">
+          <div class="kids-char-label"><span class="kids-char-badge kt">KT</span><span class="kids-char-name">산리오</span></div>
+        </div>
+        <div class="kids-char-card">
+          <img class="kids-char-img" src="./assets/kids_lg.jpg" alt="LG U+ 키즈폰 무너" loading="lazy">
+          <div class="kids-char-label"><span class="kids-char-badge lg">LG U+</span><span class="kids-char-name">무너</span></div>
+        </div>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th class="th-model" rowspan="2">기종</th>
+              <th class="col-SK">SKT</th>
+              <th class="col-KT">KT</th>
+              <th class="col-LG">LG U+</th>
+            </tr>
+            <tr class="subhead">
+              <th class="col-SK">010 신규(선약)</th>
+              <th class="col-KT">010 신규(선약)</th>
+              <th class="col-LG">010 신규(공시)</th>
+            </tr>
+          </thead>
+          <tbody id="kids-table-body"></tbody>
+        </table>
+      </div>
+      <p class="kids-note">· 010 신규 기준: SKT·KT는 선택약정(선약), LG U+는 공시지원금 기준입니다.<br>· 만 13세 미만 아동의 휴대폰 개통은 법정대리인(보호자) 동의가 필요합니다.<br>· 키즈폰 요금제·모델별 상세 조건은 상담 시 안내드립니다.</p>
+    </section>
+
     <div class="intro-block">
       <h1>천안 휴대폰성지 시세표</h1>
       <p class="flash-guide">휴대폰 구매 상세조건은 숫자를 <span class="red-click">클릭</span>하시면 확인가능하십니다!</p>
@@ -1351,32 +1405,6 @@
         <tbody id="table-body"></tbody>
       </table>
     </div>
-
-    <section class="kids-section" id="kids-section" aria-label="키즈폰 시세표">
-      <div class="kids-head">
-        <h2 class="kids-title">🎄 키즈폰 시세표</h2>
-        <p class="kids-sub">SKT · KT · LG U+ 통신사별 키즈폰 · 만 13세 미만은 법정대리인(보호자) 동의 후 개통</p>
-      </div>
-      <div class="table-card">
-        <table>
-          <thead>
-            <tr>
-              <th class="th-model" rowspan="2">기종</th>
-              <th class="col-SK">SKT</th>
-              <th class="col-KT">KT</th>
-              <th class="col-LG">LG U+</th>
-            </tr>
-            <tr class="subhead">
-              <th class="col-SK">010 신규(선약)</th>
-              <th class="col-KT">010 신규(선약)</th>
-              <th class="col-LG">010 신규(공시)</th>
-            </tr>
-          </thead>
-          <tbody id="kids-table-body"></tbody>
-        </table>
-      </div>
-      <p class="kids-note">· 010 신규 기준: SKT·KT는 선택약정(선약), LG U+는 공시지원금 기준입니다.<br>· 만 13세 미만 아동의 휴대폰 개통은 법정대리인(보호자) 동의가 필요합니다.<br>· 키즈폰 요금제·모델별 상세 조건은 상담 시 안내드립니다.</p>
-    </section>
 
     <div class="footnote">
       · 천안 성성동 별해모바일 (정식 상호: 휴대폰성지 · 사업자 626-13-02867 · 승낙번호 PRE0000203576)<br>
