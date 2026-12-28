@@ -955,14 +955,31 @@
   .kids-char-card { cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
   .kids-char-card:hover, .kids-char-card:focus-visible { border-color: var(--gold); box-shadow: 0 4px 16px rgba(244, 220, 98, 0.42); transform: translateY(-2px); outline: none; }
   .kids-char-card:active { transform: scale(0.98); }
-  #kp-final-price { font-size: 30px; letter-spacing: -0.5px; }
+  #kp-final-price { font-size: 28px; letter-spacing: -0.5px; }
   #kids-price-modal .kp-cond-text { font-size: 12px; font-weight: 650; color: var(--white); line-height: 1.5; text-align: right; word-break: keep-all; }
+  #kids-price-modal .byeolhae-hero { padding: 2px 0 6px; }
+  #kids-price-modal .bh-meta { margin-bottom: 10px; }
+  #kids-price-modal .bh-circle { width: 136px; height: 136px; margin-bottom: 4px; }
+  #kids-price-modal .dl-box { padding: 8px 0; margin: 9px 0; }
+  #kids-price-modal .dl-row { font-size: 13px; padding: 3px 0; }
+  #kids-price-modal .dl-row.total span:last-child { font-size: 15px; }
+  #kids-price-modal .dl-row > span:first-child { flex-shrink: 0; margin-right: 10px; }
   .kp-prod-img-wrap { background: #ffffff; border-radius: 16px; padding: 14px; margin: 4px 0 12px; display: flex; align-items: center; justify-content: center; }
   .kp-prod-img { max-width: 100%; max-height: 300px; width: auto; height: auto; object-fit: contain; display: block; }
-  .kp-prod-head { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .kp-prod-head { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
   .kp-prod-title { margin: 0; }
+  .kp-prod-name { text-align: center; font-size: 12.5px; font-weight: 650; color: var(--gold-muted); margin: 0 0 2px; word-break: keep-all; }
+  #kids-product-modal .kp-prod-img-wrap { padding: 10px; margin: 2px 0 8px; }
+  #kids-product-modal .kp-prod-img { max-height: 190px; }
+  #kids-product-modal .info-section { padding: 9px 11px; margin-bottom: 8px; }
+  #kids-product-modal .info-section-head { margin-bottom: 4px; font-size: 12.5px; }
+  #kids-product-modal .info-kv { font-size: 11.5px; padding: 3.5px 0; gap: 8px; }
+  #kids-product-modal .info-v { word-break: keep-all; }
   .kp-feat-list { font-size: 12.5px; color: var(--white); line-height: 1.6; word-break: keep-all; }
   .kp-feat-list div { padding: 3px 0; }
+  #kids-product-modal .kp-feat-list { font-size: 11.5px; line-height: 1.55; }
+  #kids-product-modal .kp-feat-list div { padding: 2px 0; }
+  .kp-prod-note { text-align: center; font-size: 10.5px; color: var(--muted); margin: 6px 0 8px; word-break: keep-all; }
 
   .footnote {
     margin-top: 18px;
@@ -1511,7 +1528,13 @@
     <div class="dl-box">
       <div class="dl-row"><span>가입 유형</span><span id="kp-type"></span></div>
       <div class="dl-row"><span>출고가</span><span id="kp-msrp"></span></div>
+      <div class="dl-row"><span>매장지원금</span><span id="kp-support"></span></div>
       <div class="dl-row total"><span>최종 기기값</span><span id="kp-final"></span></div>
+    </div>
+    <div class="dl-box">
+      <div class="dl-row"><span>요금제</span><span id="kp-plan"></span></div>
+      <div class="dl-row"><span>월 요금</span><span id="kp-monthly"></span></div>
+      <div class="dl-row"><span>요금 안내</span><span class="kp-cond-text" id="kp-monthly-note"></span></div>
     </div>
     <div class="dl-box">
       <div class="dl-row"><span>조건 안내</span><span class="kp-cond-text" id="kp-cond-main"></span></div>
@@ -1538,22 +1561,33 @@
       <span class="kids-char-badge" id="kprod-badge"></span>
       <h2 class="bh-model kp-prod-title" id="kprod-title"></h2>
     </div>
+    <div class="kp-prod-name" id="kprod-name"></div>
     <div class="info-section" style="margin-top: 10px;">
+      <div class="info-section-head"><span>출시 정보</span></div>
       <div class="info-kv"><span class="info-k">통신사</span><span class="info-v" id="kprod-carrier"></span></div>
-      <div class="info-kv"><span class="info-k">모델</span><span class="info-v" id="kprod-model"></span></div>
-      <div class="info-kv"><span class="info-k">매칭 가격</span><span class="info-v" id="kprod-price"></span></div>
-      <div class="info-kv" id="kprod-msrp-row"><span class="info-k">출고가</span><span class="info-v" id="kprod-msrp"></span></div>
+      <div class="info-kv"><span class="info-k">출시일</span><span class="info-v" id="kprod-release"></span></div>
+      <div class="info-kv"><span class="info-k">기반 모델</span><span class="info-v" id="kprod-model"></span></div>
     </div>
     <div class="info-section">
-      <div class="info-section-head"><span>주요 특징</span></div>
+      <div class="info-section-head"><span>주요 스펙</span></div>
+      <div class="info-kv"><span class="info-k">화면</span><span class="info-v" id="kprod-display"></span></div>
+      <div class="info-kv"><span class="info-k">배터리</span><span class="info-v" id="kprod-battery"></span></div>
+      <div class="info-kv"><span class="info-k">카메라</span><span class="info-v" id="kprod-camera"></span></div>
+      <div class="info-kv"><span class="info-k">저장공간 · RAM</span><span class="info-v" id="kprod-memory"></span></div>
+      <div class="info-kv"><span class="info-k">방수 · 방진</span><span class="info-v" id="kprod-water"></span></div>
+      <div class="info-kv"><span class="info-k">무게</span><span class="info-v" id="kprod-weight"></span></div>
+    </div>
+    <div class="info-section">
+      <div class="info-section-head"><span>주요 안심 기능</span></div>
       <div class="kp-feat-list" id="kprod-feats"></div>
     </div>
+    <div class="kp-prod-note">※ 출시일·스펙은 제조사·통신사 공식 발표 기준입니다.</div>
     <div style="display:flex;gap:8px;">
-      <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" rel="noopener" style="flex:1.4;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 가격 문의하기</a>
+      <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" rel="noopener" style="flex:1.4;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 상담 문의하기</a>
       <button type="button" class="btn-gold" onclick="closeKidsProductModal()" style="flex:1;text-align:center;display:flex;align-items:center;justify-content:center;background:#1a2b49;color:var(--gold);border:1px solid var(--gold-border);">닫기</button>
     </div>
     <div style="text-align:center;margin-top:8px;">
-      <a href="tel:01047681677" style="font-size:12px;color:var(--gold-muted);text-decoration:underline;text-underline-offset:2px;">📞 전화로 가격 문의하기 (010-4768-1677)</a>
+      <a href="tel:01047681677" style="font-size:12px;color:var(--gold-muted);text-decoration:underline;text-underline-offset:2px;">📞 전화 상담 (010-4768-1677)</a>
     </div>
   </div>
 </div>
@@ -1896,15 +1930,33 @@ function renderKidsTable() {
   }).join("");
 }
 
-// ── 키즈폰 팝업 데이터 (공개용 출고가·조건만. 내부 마진·리베이트 숫자는 절대 넣지 않는다.) ──
+// ── 키즈폰 팝업 데이터 (고객 노출용 출고가·매장지원금·요금제만. 내부 마진·리베이트 용어/숫자는 절대 넣지 않는다.) ──
 const KIDS_CARRIER_LABEL = { SK: "SKT", KT: "KT", LG: "LG U+" };
+// 가격 계산: 출고가 − 매장지원금 = 최종 기기값
+const KIDS_PRICE_DETAIL = {
+  "A175 zem": {
+    SK: { msrp: 349800, storeSupport: 530000 },
+    KT: { msrp: 349800, storeSupport: 410000 },
+    LG: { msrp: 352000, storeSupport: 590000 }
+  },
+  "A185 zem": {
+    SK: { msrp: 451000, storeSupport: 530000 },
+    KT: { msrp: 451000, storeSupport: 450000 }
+  }
+};
 const KIDS_MSRP = {
   "A175 zem": { SK: 349800, KT: 349800, LG: 352000 },
   "A185 zem": { SK: 451000, KT: 451000, LG: null }
 };
+// 통신사별 키즈 요금제 — 월 요금을 바꿀 때는 각 통신사의 monthlyFee(와 plan·note)만 교체하면 팝업에 자동 반영된다.
+const KIDS_MONTHLY_FEE = {
+  SK: { plan: "ZEM플랜 스마트", listPrice: 19800, monthlyFee: 14850, note: "선택약정 25% 할인 적용 · 정가 19,800원 (VAT 포함)" },
+  KT: { plan: "키즈28", listPrice: 28000, monthlyFee: 21000, note: "선택약정 25% 할인 적용 · 정가 28,000원 (VAT 포함)" },
+  LG: { plan: "데이터플랜750MB(키즈+2.5GB)", listPrice: 29000, monthlyFee: 29000, note: "공시지원금 기준 · VAT 포함" }
+};
 const KIDS_PRICE_COND = {
-  SK: "선택약정(선약) 기준 · 월 요금 25% 할인 별도 적용",
-  KT: "선택약정(선약) 기준 · 월 요금 25% 할인 별도 적용",
+  SK: "선택약정(선약) 기준 · 월 요금 25% 할인 반영",
+  KT: "선택약정(선약) 기준 · 월 요금 25% 할인 반영",
   LG: "공시지원금 기준"
 };
 const KIDS_COMMON_COND = "상조 · 캡스 · 제휴카드 · 36개월 할부 · 폰반납 조건 없음";
@@ -1913,6 +1965,10 @@ function formatKidsPrice(man) {
   if (man === null || man === undefined) return "-";
   return man === 0 ? "0원" : man + "만원";
 }
+function formatKidsWon(won) {
+  if (won === null || won === undefined) return "-";
+  return (won < 0 ? "-" : "") + Math.abs(won).toLocaleString("ko-KR") + "원";
+}
 
 function openKidsPriceModal(modelIdx, carrier) {
   const m = KIDS_MODELS[modelIdx];
@@ -1920,59 +1976,107 @@ function openKidsPriceModal(modelIdx, carrier) {
   const val = (m[carrier] !== undefined && m[carrier] !== null) ? m[carrier] : null;
   if (val === null) return;
   const typeLabel = carrier === "LG" ? "010 신규 (공시지원금)" : "010 신규 (선택약정)";
+  const detail = (KIDS_PRICE_DETAIL[m.name] && KIDS_PRICE_DETAIL[m.name][carrier]) || null;
   const msrpRow = KIDS_MSRP[m.name];
-  const msrp = (msrpRow && msrpRow[carrier] != null) ? msrpRow[carrier] : (m.msrp ? m.msrp * 10000 : null);
+  const msrp = detail ? detail.msrp : ((msrpRow && msrpRow[carrier] != null) ? msrpRow[carrier] : (m.msrp ? m.msrp * 10000 : null));
+  const support = detail ? detail.storeSupport : null;
+  const finalWon = (msrp != null && support != null) ? (msrp - support) : null;
+  const fee = KIDS_MONTHLY_FEE[carrier] || null;
   document.getElementById("kp-title").textContent = `${m.name} · ${KIDS_CARRIER_LABEL[carrier]}`;
   document.getElementById("kp-sub").textContent = `${typeLabel} · 키즈폰 010 신규 개통`;
   document.getElementById("kp-final-price").textContent = formatKidsPrice(val);
   document.getElementById("kp-final-desc").textContent = typeLabel;
   document.getElementById("kp-type").textContent = typeLabel;
-  document.getElementById("kp-msrp").textContent = msrp ? msrp.toLocaleString("ko-KR") + "원" : "-";
-  document.getElementById("kp-final").textContent = formatKidsPrice(val);
+  document.getElementById("kp-msrp").textContent = msrp != null ? formatKidsWon(msrp) : "-";
+  document.getElementById("kp-support").textContent = support != null ? formatKidsWon(support) : "-";
+  document.getElementById("kp-final").textContent = finalWon != null ? formatKidsWon(finalWon) : formatKidsPrice(val);
+  document.getElementById("kp-plan").textContent = fee ? fee.plan : "-";
+  document.getElementById("kp-monthly").textContent = fee ? formatKidsWon(fee.monthlyFee) : "-";
+  document.getElementById("kp-monthly-note").textContent = fee ? fee.note : "";
   document.getElementById("kp-cond-main").textContent = KIDS_PRICE_COND[carrier];
   document.getElementById("kp-cond-common").textContent = KIDS_COMMON_COND;
   document.getElementById("kids-price-modal").classList.add("open");
 }
 function closeKidsPriceModal() { document.getElementById("kids-price-modal").classList.remove("open"); }
 
-// 이미지 카드 4종 제품 정보 (확인된 내용만 표기 — 추측 스펙 없음)
+// 이미지 카드 4종 제품 정보 — 출시일·공식 스펙·안심 기능만 표기 (가격·출고가 없음, 추측 스펙 없음)
 const KIDS_PRODUCTS = [
   {
     name: "SKT 파이리", carrier: "SKT", badgeClass: "sk", img: "./assets/kids_sk.jpg",
-    model: "A175 zem 포켓몬 파이리 에디션",
+    product: "ZEM폰 포켓몬 파이리 에디션",
+    releaseDate: "2026년 12월 15일",
+    baseModel: "삼성 갤럭시 A18 LTE",
+    specs: {
+      display: "6.7인치 FHD+ Super AMOLED (90Hz)",
+      battery: "5,000mAh",
+      camera: "후면 5,000만 + 500만 + 200만 화소 · 전면 1,300만 화소",
+      memory: "저장공간 128GB · RAM 6GB",
+      water: "IP64",
+      weight: "196g"
+    },
     features: [
-      "어린이용 안심 기능(ZEM 앱 연동)",
-      "위치 확인 · 유해 콘텐츠 차단 · 사용시간 관리",
-      "포켓몬 테마 UI"
-    ],
-    price: "010 신규(선약) -18만원", msrp: "349,800원"
+      "ZEM 앱 기본 탑재 — 사용 시간·앱별 사용 시간 관리, 실시간 위치 조회, 유해 콘텐츠 차단",
+      "습관 목표 달성 시 '잼콘' 보상으로 생활 습관 관리",
+      "포켓몬 도감 테마 + 파이리 액세서리 5종(케이스·신발주머니·스트랩·필통·네임택) 기본 제공",
+      "독서 플랫폼 '윌라' 기본 탑재 · 2개월 무료 이용권"
+    ]
   },
   {
     name: "SKT ZEM", carrier: "SKT", badgeClass: "sk", img: "./assets/kids_sk_zem.jpg",
-    model: "A185 zem ZEM 에디션",
+    product: "ZEM폰 포켓피스",
+    releaseDate: "2025년 12월 12일",
+    baseModel: "삼성 갤럭시 A17 LTE",
+    specs: {
+      display: "6.7인치 FHD+ Super AMOLED (최대 90Hz)",
+      battery: "5,000mAh",
+      camera: "후면 5,000만 + 500만 + 200만 화소 · 전면 1,300만 화소",
+      memory: "저장공간 128GB · RAM 6GB (마이크로SD 최대 2TB)",
+      water: "IP54",
+      weight: "190g"
+    },
     features: [
-      "어린이 전용 ZEM 안심 관리(위치·앱·시간 제어)",
-      "기본 학습/안전 앱 탑재"
-    ],
-    price: "010 신규(선약) -8만원", msrp: "451,000원"
+      "ZEM 앱 연동 — 실시간 위치 조회, 사용 시간 관리, 안심 설정, 안심 리포트",
+      "포켓피스 전용 테마 + 액세서리 5종(크로스백·파우치 키링·케이스·스트랩·보호필름)",
+      "'오래영어'·'키즈다' 앱 6개월 무료, 초등 구독지 '시사원정대'·'글픽' 40% 할인"
+    ]
   },
   {
     name: "KT 산리오", carrier: "KT", badgeClass: "kt", img: "./assets/kids_kt.jpg",
-    model: "산리오 캐릭터 에디션 (A175 zem / A185 zem 참고 안내)",
+    product: "산리오캐릭터즈 키즈폰",
+    releaseDate: "2026년 11월 27일",
+    baseModel: "삼성 갤럭시 A18 LTE",
+    specs: {
+      display: "6.7인치 FHD+ Super AMOLED (90Hz)",
+      battery: "5,000mAh",
+      camera: "후면 5,000만 + 500만 + 200만 화소 · 전면 1,300만 화소",
+      memory: "저장공간 128GB · RAM 6GB (엑시노스 1610)",
+      water: "IP64",
+      weight: "196g"
+    },
     features: [
-      "산리오 캐릭터 테마 UI",
-      "키즈 안심 보호·위치 조회"
-    ],
-    price: "A175 -6만원 / A185 0원 (010 신규·선약)", msrp: null
+      "KT 안심박스 무료 제공 — 실시간 위치 확인, 유해 사이트 차단, 앱 사용량 관리, 열공모드",
+      "THE안심 앱 기본 탑재 · NFC 안심밴드·케이스 2종 등 구성품 포함",
+      "밀리의서재(키즈모드)·과학동아 AiR 기본 탑재 · 3개월/2개월 이용권"
+    ]
   },
   {
     name: "LG U+ 무너", carrier: "LG U+", badgeClass: "lg", img: "./assets/kids_lg.jpg",
-    model: "무너 에디션 (A175 기준)",
+    product: "U+키즈폰 무너 에디션3 (무너폰3)",
+    releaseDate: "2026년 12월 23일",
+    baseModel: "삼성 갤럭시 A17 LTE (SM-A175N-M3)",
+    specs: {
+      display: "6.7인치 FHD+ Super AMOLED (최대 90Hz)",
+      battery: "5,000mAh",
+      camera: "후면 5,000만 + 500만 + 200만 화소 · 전면 1,300만 화소",
+      memory: "저장공간 128GB · RAM 6GB (마이크로SD 최대 2TB)",
+      water: "IP54",
+      weight: "190g"
+    },
     features: [
-      "LG U+ 무너 캐릭터 테마 UI",
-      "자녀 안심 보호·위치 확인"
-    ],
-    price: "010 신규(공시) -24만원", msrp: "352,000원"
+      "키위가드 — 실시간 위치·이동 경로 확인, 안심지역 도착·이탈 알림, 앱별 사용 시간 제한",
+      "AI 유해 이미지 감지 알림 (촬영·저장 이미지 감지 시 보호자·자녀에게 알림)",
+      "무너 전용 테마 + 무너 굿즈·18인치 캐리어 구성 · 키즈다·토키 6개월 무료"
+    ]
   }
 ];
 
@@ -1986,17 +2090,16 @@ function openKidsProductModal(idx) {
   badge.textContent = p.carrier;
   badge.className = "kids-char-badge " + p.badgeClass;
   document.getElementById("kprod-title").textContent = p.name;
+  document.getElementById("kprod-name").textContent = p.product;
   document.getElementById("kprod-carrier").textContent = p.carrier;
-  document.getElementById("kprod-model").textContent = p.model;
-  document.getElementById("kprod-price").textContent = p.price;
-  const msrpRow = document.getElementById("kprod-msrp-row");
-  if (p.msrp) {
-    document.getElementById("kprod-msrp").textContent = p.msrp;
-    msrpRow.style.display = "";
-  } else {
-    document.getElementById("kprod-msrp").textContent = "";
-    msrpRow.style.display = "none";
-  }
+  document.getElementById("kprod-release").textContent = p.releaseDate;
+  document.getElementById("kprod-model").textContent = p.baseModel;
+  document.getElementById("kprod-display").textContent = p.specs.display;
+  document.getElementById("kprod-battery").textContent = p.specs.battery;
+  document.getElementById("kprod-camera").textContent = p.specs.camera;
+  document.getElementById("kprod-memory").textContent = p.specs.memory;
+  document.getElementById("kprod-water").textContent = p.specs.water;
+  document.getElementById("kprod-weight").textContent = p.specs.weight;
   document.getElementById("kprod-feats").innerHTML = p.features.map(f => `<div>· ${f}</div>`).join("");
   document.getElementById("kids-product-modal").classList.add("open");
 }
