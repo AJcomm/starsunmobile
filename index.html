@@ -944,6 +944,25 @@
   .kids-char-badge.lg { background: #db2777; }
   .kids-char-name { font-size: 11.5px; font-weight: 750; color: #1a2b49; letter-spacing: -0.2px; }
   @media (max-width: 520px) { .kids-chars { grid-template-columns: repeat(2, 1fr); } }
+  /* 키즈폰 클릭 팝업 (가격 셀 · 캐릭터 카드) */
+  td.kids-p-cell { cursor: pointer; }
+  td.kids-p-cell:hover, td.kids-p-cell:focus-visible { background: rgba(244, 220, 98, 0.22); outline: 1px solid var(--gold); outline-offset: -1px; }
+  td.kids-p-cell:active { transform: scale(0.98); }
+  .p-cell.kids-na { cursor: default; }
+  td.col-SK.kids-na:hover { background: rgba(59, 130, 246, 0.10); }
+  td.col-KT.kids-na:hover { background: rgba(239, 68, 68, 0.09); }
+  td.col-LG.kids-na:hover { background: rgba(236, 72, 153, 0.09); }
+  .kids-char-card { cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
+  .kids-char-card:hover, .kids-char-card:focus-visible { border-color: var(--gold); box-shadow: 0 4px 16px rgba(244, 220, 98, 0.42); transform: translateY(-2px); outline: none; }
+  .kids-char-card:active { transform: scale(0.98); }
+  #kp-final-price { font-size: 30px; letter-spacing: -0.5px; }
+  #kids-price-modal .kp-cond-text { font-size: 12px; font-weight: 650; color: var(--white); line-height: 1.5; text-align: right; word-break: keep-all; }
+  .kp-prod-img-wrap { background: #ffffff; border-radius: 16px; padding: 14px; margin: 4px 0 12px; display: flex; align-items: center; justify-content: center; }
+  .kp-prod-img { max-width: 100%; max-height: 360px; width: auto; height: auto; object-fit: contain; display: block; }
+  .kp-prod-head { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .kp-prod-title { margin: 0; }
+  .kp-feat-list { font-size: 12.5px; color: var(--white); line-height: 1.6; word-break: keep-all; }
+  .kp-feat-list div { padding: 3px 0; }
 
   .footnote {
     margin-top: 18px;
@@ -1329,19 +1348,19 @@
         <p class="kids-sub">SKT · KT · LG U+ 통신사별 키즈폰 · 만 13세 미만은 법정대리인(보호자) 동의 후 개통</p>
       </div>
       <div class="kids-chars" aria-label="통신사별 키즈폰 캐릭터 라인업">
-        <div class="kids-char-card">
+        <div class="kids-char-card" role="button" tabindex="0" aria-label="SKT 파이리 상품 정보 보기" onclick="openKidsProductModal(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openKidsProductModal(0);}">
           <img class="kids-char-img" src="./assets/kids_sk.jpg" alt="SKT 키즈폰 파이리" loading="lazy">
           <div class="kids-char-label"><span class="kids-char-badge sk">SKT</span><span class="kids-char-name">파이리</span></div>
         </div>
-        <div class="kids-char-card">
+        <div class="kids-char-card" role="button" tabindex="0" aria-label="SKT ZEM 상품 정보 보기" onclick="openKidsProductModal(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openKidsProductModal(1);}">
           <img class="kids-char-img" src="./assets/kids_sk_zem.jpg" alt="SKT 키즈폰 ZEM" loading="lazy">
           <div class="kids-char-label"><span class="kids-char-badge sk">SKT</span><span class="kids-char-name">ZEM</span></div>
         </div>
-        <div class="kids-char-card">
+        <div class="kids-char-card" role="button" tabindex="0" aria-label="KT 산리오 상품 정보 보기" onclick="openKidsProductModal(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openKidsProductModal(2);}">
           <img class="kids-char-img" src="./assets/kids_kt.jpg" alt="KT 키즈폰 산리오" loading="lazy">
           <div class="kids-char-label"><span class="kids-char-badge kt">KT</span><span class="kids-char-name">산리오</span></div>
         </div>
-        <div class="kids-char-card">
+        <div class="kids-char-card" role="button" tabindex="0" aria-label="LG U+ 무너 상품 정보 보기" onclick="openKidsProductModal(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openKidsProductModal(3);}">
           <img class="kids-char-img" src="./assets/kids_lg.jpg" alt="LG U+ 키즈폰 무너" loading="lazy">
           <div class="kids-char-label"><span class="kids-char-badge lg">LG U+</span><span class="kids-char-name">무너</span></div>
         </div>
@@ -1470,6 +1489,72 @@
     </div>
     <div id="info-modal-sub" style="font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.45;"></div>
     <div id="info-modal-body"></div>
+  </div>
+</div>
+
+<!-- Kids Price Modal (키즈폰 가격 셀 클릭) -->
+<div class="modal-backdrop" id="kids-price-modal" role="dialog" aria-modal="true" aria-labelledby="kp-title">
+  <div class="modal">
+    <div class="modal-top">
+      <span style="font-size: 13px; font-weight: 650; color: var(--gold-muted);">키즈폰 시세 상세</span>
+      <button type="button" class="close-btn" onclick="closeKidsPriceModal()" aria-label="닫기">✕</button>
+    </div>
+    <div class="byeolhae-hero">
+      <h2 class="bh-model" id="kp-title"></h2>
+      <div class="bh-meta" id="kp-sub"></div>
+      <div class="bh-circle">
+        <small>최종 기기값</small>
+        <strong id="kp-final-price"></strong>
+        <span id="kp-final-desc"></span>
+      </div>
+    </div>
+    <div class="dl-box">
+      <div class="dl-row"><span>가입 유형</span><span id="kp-type"></span></div>
+      <div class="dl-row"><span>출고가</span><span id="kp-msrp"></span></div>
+      <div class="dl-row total"><span>최종 기기값</span><span id="kp-final"></span></div>
+    </div>
+    <div class="dl-box">
+      <div class="dl-row"><span>조건 안내</span><span class="kp-cond-text" id="kp-cond-main"></span></div>
+      <div class="dl-row"><span>공통 조건</span><span class="kp-cond-text" id="kp-cond-common"></span></div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 카톡 문의</a>
+      <a class="btn-gold" href="tel:01047681677" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;background:#1a2b49;color:var(--gold);border:1px solid var(--gold-border);">📞 전화하기</a>
+    </div>
+  </div>
+</div>
+
+<!-- Kids Product Modal (이미지 카드 클릭) -->
+<div class="modal-backdrop" id="kids-product-modal" role="dialog" aria-modal="true" aria-labelledby="kprod-title">
+  <div class="modal">
+    <div class="modal-top">
+      <span style="font-size: 13px; font-weight: 650; color: var(--gold-muted);">키즈폰 제품 정보</span>
+      <button type="button" class="close-btn" onclick="closeKidsProductModal()" aria-label="닫기">✕</button>
+    </div>
+    <div class="kp-prod-img-wrap">
+      <img class="kp-prod-img" id="kprod-img" src="" alt="">
+    </div>
+    <div class="kp-prod-head">
+      <span class="kids-char-badge" id="kprod-badge"></span>
+      <h2 class="bh-model kp-prod-title" id="kprod-title"></h2>
+    </div>
+    <div class="info-section" style="margin-top: 10px;">
+      <div class="info-kv"><span class="info-k">통신사</span><span class="info-v" id="kprod-carrier"></span></div>
+      <div class="info-kv"><span class="info-k">모델</span><span class="info-v" id="kprod-model"></span></div>
+      <div class="info-kv"><span class="info-k">매칭 가격</span><span class="info-v" id="kprod-price"></span></div>
+      <div class="info-kv" id="kprod-msrp-row"><span class="info-k">출고가</span><span class="info-v" id="kprod-msrp"></span></div>
+    </div>
+    <div class="info-section">
+      <div class="info-section-head"><span>주요 특징</span></div>
+      <div class="kp-feat-list" id="kprod-feats"></div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" rel="noopener" style="flex:1.4;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 가격 문의하기</a>
+      <button type="button" class="btn-gold" onclick="closeKidsProductModal()" style="flex:1;text-align:center;display:flex;align-items:center;justify-content:center;background:#1a2b49;color:var(--gold);border:1px solid var(--gold-border);">닫기</button>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <a href="tel:01047681677" style="font-size:12px;color:var(--gold-muted);text-decoration:underline;text-underline-offset:2px;">📞 전화로 가격 문의하기 (010-4768-1677)</a>
+    </div>
   </div>
 </div>
 
@@ -1795,20 +1880,127 @@ function renderKidsTable() {
     </tr>`;
     return;
   }
-  tbody.innerHTML = KIDS_MODELS.map(m => {
+  tbody.innerHTML = KIDS_MODELS.map((m, i) => {
     let html = `<td class="model-cell"><span class="m-name">${m.name}</span><span class="m-sub">${m.sub || ""}</span></td>`;
     ["SK", "KT", "LG"].forEach(c => {
       const base = (m[c] !== undefined && m[c] !== null) ? m[c] : null;
-      if (base === null) { html += `<td class="p-cell col-${c}"><span class="p-val na">-</span></td>`; return; }
+      if (base === null) { html += `<td class="p-cell kids-na col-${c}" aria-disabled="true"><span class="p-val na">-</span></td>`; return; }
       const isHot80 = m.msrp && base <= m.msrp * 0.20;
       const isGood70 = m.msrp && !isHot80 && base <= m.msrp * 0.30;
       const cls = (base <= 0 ? "hot " : "") + (isHot80 ? "hot70" : isGood70 ? "good70" : "");
       const badgeHtml = isHot80 ? `<span class="hot-badge">HOT⚡</span>` : (isGood70 ? `<span class="good-badge">good</span>` : "");
-      html += `<td class="p-cell col-${c}">${badgeHtml}<span class="p-val ${cls}">${base}</span></td>`;
+      const aria = `${m.name} ${KIDS_CARRIER_LABEL[c]} 가격 상세 보기`;
+      html += `<td class="p-cell kids-p-cell col-${c}" role="button" tabindex="0" aria-label="${aria}" onclick="openKidsPriceModal(${i}, '${c}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openKidsPriceModal(${i}, '${c}');}">${badgeHtml}<span class="p-val ${cls}">${base}</span></td>`;
     });
     return `<tr>${html}</tr>`;
   }).join("");
 }
+
+// ── 키즈폰 팝업 데이터 (공개용 출고가·조건만. 내부 마진·리베이트 숫자는 절대 넣지 않는다.) ──
+const KIDS_CARRIER_LABEL = { SK: "SKT", KT: "KT", LG: "LG U+" };
+const KIDS_MSRP = {
+  "A175 zem": { SK: 349800, KT: 349800, LG: 352000 },
+  "A185 zem": { SK: 451000, KT: 451000, LG: null }
+};
+const KIDS_PRICE_COND = {
+  SK: "선택약정(선약) 기준 · 월 요금 25% 할인 별도 적용",
+  KT: "선택약정(선약) 기준 · 월 요금 25% 할인 별도 적용",
+  LG: "공시지원금 기준"
+};
+const KIDS_COMMON_COND = "상조 · 캡스 · 제휴카드 · 36개월 할부 · 폰반납 조건 없음";
+
+function formatKidsPrice(man) {
+  if (man === null || man === undefined) return "-";
+  return man === 0 ? "0원" : man + "만원";
+}
+
+function openKidsPriceModal(modelIdx, carrier) {
+  const m = KIDS_MODELS[modelIdx];
+  if (!m) return;
+  const val = (m[carrier] !== undefined && m[carrier] !== null) ? m[carrier] : null;
+  if (val === null) return;
+  const typeLabel = carrier === "LG" ? "010 신규 (공시지원금)" : "010 신규 (선택약정)";
+  const msrpRow = KIDS_MSRP[m.name];
+  const msrp = (msrpRow && msrpRow[carrier] != null) ? msrpRow[carrier] : (m.msrp ? m.msrp * 10000 : null);
+  document.getElementById("kp-title").textContent = `${m.name} · ${KIDS_CARRIER_LABEL[carrier]}`;
+  document.getElementById("kp-sub").textContent = `${typeLabel} · 키즈폰 010 신규 개통`;
+  document.getElementById("kp-final-price").textContent = formatKidsPrice(val);
+  document.getElementById("kp-final-desc").textContent = typeLabel;
+  document.getElementById("kp-type").textContent = typeLabel;
+  document.getElementById("kp-msrp").textContent = msrp ? msrp.toLocaleString("ko-KR") + "원" : "-";
+  document.getElementById("kp-final").textContent = formatKidsPrice(val);
+  document.getElementById("kp-cond-main").textContent = KIDS_PRICE_COND[carrier];
+  document.getElementById("kp-cond-common").textContent = KIDS_COMMON_COND;
+  document.getElementById("kids-price-modal").classList.add("open");
+}
+function closeKidsPriceModal() { document.getElementById("kids-price-modal").classList.remove("open"); }
+
+// 이미지 카드 4종 제품 정보 (확인된 내용만 표기 — 추측 스펙 없음)
+const KIDS_PRODUCTS = [
+  {
+    name: "SKT 파이리", carrier: "SKT", badgeClass: "sk", img: "./assets/kids_sk.jpg",
+    model: "A175 zem 포켓몬 파이리 에디션",
+    features: [
+      "어린이용 안심 기능(ZEM 앱 연동)",
+      "위치 확인 · 유해 콘텐츠 차단 · 사용시간 관리",
+      "포켓몬 테마 UI"
+    ],
+    price: "010 신규(선약) -18만원", msrp: "349,800원"
+  },
+  {
+    name: "SKT ZEM", carrier: "SKT", badgeClass: "sk", img: "./assets/kids_sk_zem.jpg",
+    model: "A185 zem ZEM 에디션",
+    features: [
+      "어린이 전용 ZEM 안심 관리(위치·앱·시간 제어)",
+      "기본 학습/안전 앱 탑재"
+    ],
+    price: "010 신규(선약) -8만원", msrp: "451,000원"
+  },
+  {
+    name: "KT 산리오", carrier: "KT", badgeClass: "kt", img: "./assets/kids_kt.jpg",
+    model: "산리오 캐릭터 에디션 (A175 zem / A185 zem 참고 안내)",
+    features: [
+      "산리오 캐릭터 테마 UI",
+      "키즈 안심 보호·위치 조회"
+    ],
+    price: "A175 -6만원 / A185 0원 (010 신규·선약)", msrp: null
+  },
+  {
+    name: "LG U+ 무너", carrier: "LG U+", badgeClass: "lg", img: "./assets/kids_lg.jpg",
+    model: "무너 에디션 (A175 기준)",
+    features: [
+      "LG U+ 무너 캐릭터 테마 UI",
+      "자녀 안심 보호·위치 확인"
+    ],
+    price: "010 신규(공시) -24만원", msrp: "352,000원"
+  }
+];
+
+function openKidsProductModal(idx) {
+  const p = KIDS_PRODUCTS[idx];
+  if (!p) return;
+  const img = document.getElementById("kprod-img");
+  img.src = p.img;
+  img.alt = p.name;
+  const badge = document.getElementById("kprod-badge");
+  badge.textContent = p.carrier;
+  badge.className = "kids-char-badge " + p.badgeClass;
+  document.getElementById("kprod-title").textContent = p.name;
+  document.getElementById("kprod-carrier").textContent = p.carrier;
+  document.getElementById("kprod-model").textContent = p.model;
+  document.getElementById("kprod-price").textContent = p.price;
+  const msrpRow = document.getElementById("kprod-msrp-row");
+  if (p.msrp) {
+    document.getElementById("kprod-msrp").textContent = p.msrp;
+    msrpRow.style.display = "";
+  } else {
+    document.getElementById("kprod-msrp").textContent = "";
+    msrpRow.style.display = "none";
+  }
+  document.getElementById("kprod-feats").innerHTML = p.features.map(f => `<div>· ${f}</div>`).join("");
+  document.getElementById("kids-product-modal").classList.add("open");
+}
+function closeKidsProductModal() { document.getElementById("kids-product-modal").classList.remove("open"); }
 
 let state = { tier: "high", carrier: "ALL", useAddons: true, activeItem: null };
 function getAddonPenalty(carrier) { return CARRIER_META[carrier].addons.reduce((s, a) => s + a.penalty, 0); }
@@ -2079,6 +2271,20 @@ function closeInfoModal() {
 document.getElementById("open-addon-info-btn").addEventListener("click", openAddonModal);
 document.getElementById("info-modal").addEventListener("click", function(e) {
   if (e.target === this) closeInfoModal();
+});
+
+// 키즈폰 팝업: 배경 클릭 · ESC 닫기
+document.getElementById("kids-price-modal").addEventListener("click", function(e) {
+  if (e.target === this) closeKidsPriceModal();
+});
+document.getElementById("kids-product-modal").addEventListener("click", function(e) {
+  if (e.target === this) closeKidsProductModal();
+});
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape" || e.key === "Esc") {
+    if (document.getElementById("kids-product-modal").classList.contains("open")) closeKidsProductModal();
+    if (document.getElementById("kids-price-modal").classList.contains("open")) closeKidsPriceModal();
+  }
 });
 
 function openCertFallback(e) {
