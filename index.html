@@ -1527,9 +1527,9 @@
     </div>
     <div class="dl-box">
       <div class="dl-row"><span>가입 유형</span><span id="kp-type"></span></div>
-      <div class="dl-row"><span>출고가</span><span id="kp-msrp"></span></div>
-      <div class="dl-row"><span>매장지원금</span><span id="kp-support"></span></div>
-      <div class="dl-row total"><span>최종 기기값</span><span id="kp-final"></span></div>
+      <div class="dl-row"><span>최초 출고가</span><span id="kp-msrp"></span></div>
+      <div class="dl-row"><span>판매점(매장) 추가지원금</span><span id="kp-support"></span></div>
+      <div class="dl-row total"><span>최종 단말기 구매가</span><span id="kp-final"></span></div>
     </div>
     <div class="dl-box">
       <div class="dl-row"><span>요금제</span><span id="kp-plan"></span></div>
@@ -1984,12 +1984,26 @@ function openKidsPriceModal(modelIdx, carrier) {
   const fee = KIDS_MONTHLY_FEE[carrier] || null;
   document.getElementById("kp-title").textContent = `${m.name} · ${KIDS_CARRIER_LABEL[carrier]}`;
   document.getElementById("kp-sub").textContent = `${typeLabel} · 키즈폰 010 신규 개통`;
-  document.getElementById("kp-final-price").textContent = formatKidsPrice(val);
-  document.getElementById("kp-final-desc").textContent = typeLabel;
   document.getElementById("kp-type").textContent = typeLabel;
   document.getElementById("kp-msrp").textContent = msrp != null ? formatKidsWon(msrp) : "-";
-  document.getElementById("kp-support").textContent = support != null ? formatKidsWon(support) : "-";
-  document.getElementById("kp-final").textContent = finalWon != null ? formatKidsWon(finalWon) : formatKidsPrice(val);
+  document.getElementById("kp-support").textContent = support != null ? (support > 0 ? "-" + formatKidsWon(support) : formatKidsWon(support)) : "-";
+  // 메인 시세표 상세 모달(openDetail)과 동일한 양식: 최종 기기값이 0원 이하면 "할부원금 0원 (초과 지원 N원)", 그 외에는 실제 기기값
+  const finalPriceEl = document.getElementById("kp-final-price");
+  const finalDescEl = document.getElementById("kp-final-desc");
+  if (finalWon != null && finalWon <= 0) {
+    const overWon = Math.abs(finalWon);
+    finalPriceEl.textContent = formatKidsPrice(val);
+    finalDescEl.innerHTML = "단말기 할부원금 0원<br>(초과 지원 " + formatKidsWon(overWon) + ")";
+    document.getElementById("kp-final").textContent = "할부원금 0원 (초과 지원 " + formatKidsWon(overWon) + ")";
+  } else if (finalWon != null) {
+    finalPriceEl.textContent = formatKidsWon(finalWon);
+    finalDescEl.textContent = "출고가 − 매장지원금 적용가";
+    document.getElementById("kp-final").textContent = formatKidsWon(finalWon);
+  } else {
+    finalPriceEl.textContent = formatKidsPrice(val);
+    finalDescEl.textContent = typeLabel;
+    document.getElementById("kp-final").textContent = formatKidsPrice(val);
+  }
   document.getElementById("kp-plan").textContent = fee ? fee.plan : "-";
   document.getElementById("kp-monthly").textContent = fee ? formatKidsWon(fee.monthlyFee) : "-";
   document.getElementById("kp-monthly-note").textContent = fee ? fee.note : "";
