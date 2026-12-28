@@ -1529,6 +1529,7 @@
     <div class="dl-box">
       <div class="dl-row"><span>가입 유형</span><span id="kp-type"></span></div>
       <div class="dl-row"><span>최초 출고가</span><span id="kp-msrp"></span></div>
+      <div class="dl-row" id="kp-carrier-row" style="display:none;"><span>이통사 공시지원금</span><span id="kp-carrier"></span></div>
       <div class="dl-row"><span>판매점(매장) 추가지원금</span><span id="kp-support"></span></div>
       <div class="dl-row total"><span>최종 단말기 구매가</span><span id="kp-final"></span></div>
     </div>
@@ -1898,8 +1899,9 @@ const MODELS = [
 // ── 키즈폰 시세표 데이터 ──────────────────────────────────────────────
 // 키즈폰 010 신규 · 선택약정(선약) 기준 판매가(만원). 통신사별 값이 없으면 null (표에 "-" 표시).
 const KIDS_MODELS = [
-  { "name": "A175 zem", "sub": "", "msrp": 35, "SK": -18, "KT": -6, "LG": -24 },
-  { "name": "A185 zem", "sub": "", "msrp": 45, "SK": -8, "KT": 0, "LG": null }
+  { "name": "A175 zem", "sub": "", "msrp": 35, "SK": -18, "KT": -6, "LG": -55 },
+  { "name": "A185 zem", "sub": "", "msrp": 45, "SK": -8, "KT": 0, "LG": null },
+  { "name": "M150", "sub": "", "msrp": 11, "SK": -29, "KT": null, "LG": null }
 ];
 
 function renderKidsTable() {
@@ -1931,23 +1933,27 @@ function renderKidsTable() {
   }).join("");
 }
 
-// ── 키즈폰 팝업 데이터 (고객 노출용 출고가·매장지원금·요금제만. 내부 마진·리베이트 용어/숫자는 절대 넣지 않는다.) ──
+// ── 키즈폰 팝업 데이터 (고객 노출용 출고가·이통사 공시지원금·매장지원금·요금제만. 내부 마진·리베이트 용어/숫자는 절대 넣지 않는다.) ──
 const KIDS_CARRIER_LABEL = { SK: "SKT", KT: "KT", LG: "LG U+" };
-// 가격 계산: 출고가 − 매장지원금 = 최종 기기값
+// 가격 계산: 출고가 − 이통사 공시지원금 − 매장지원금 = 최종 기기값 (carrierSupport가 없는 통신사는 공시지원금 0)
 const KIDS_PRICE_DETAIL = {
   "A175 zem": {
     SK: { msrp: 349800, storeSupport: 530000 },
     KT: { msrp: 349800, storeSupport: 410000 },
-    LG: { msrp: 352000, storeSupport: 590000 }
+    LG: { msrp: 352000, storeSupport: 590000, carrierSupport: 312000 }
   },
   "A185 zem": {
     SK: { msrp: 451000, storeSupport: 530000 },
     KT: { msrp: 451000, storeSupport: 450000 }
+  },
+  "M150": {
+    SK: { msrp: 106700, storeSupport: 400000, carrierSupport: 0 }
   }
 };
 const KIDS_MSRP = {
   "A175 zem": { SK: 349800, KT: 349800, LG: 352000 },
-  "A185 zem": { SK: 451000, KT: 451000, LG: null }
+  "A185 zem": { SK: 451000, KT: 451000, LG: null },
+  "M150": { SK: 106700, KT: null, LG: null }
 };
 // 통신사별 키즈 요금제 — 월 요금을 바꿀 때는 각 통신사의 monthlyFee(와 plan·note)만 교체하면 팝업에 자동 반영된다.
 const KIDS_MONTHLY_FEE = {
@@ -1981,13 +1987,22 @@ function openKidsPriceModal(modelIdx, carrier) {
   const msrpRow = KIDS_MSRP[m.name];
   const msrp = detail ? detail.msrp : ((msrpRow && msrpRow[carrier] != null) ? msrpRow[carrier] : (m.msrp ? m.msrp * 10000 : null));
   const support = detail ? detail.storeSupport : null;
-  const finalWon = (msrp != null && support != null) ? (msrp - support) : null;
+  const carrierSupport = (detail && detail.carrierSupport) ? detail.carrierSupport : 0;
+  const finalWon = (msrp != null && support != null) ? (msrp - carrierSupport - support) : null;
   const fee = KIDS_MONTHLY_FEE[carrier] || null;
   document.getElementById("kp-title").textContent = `${m.name} · ${KIDS_CARRIER_LABEL[carrier]}`;
   document.getElementById("kp-sub").textContent = `${typeLabel} · 키즈폰 010 신규 개통`;
   document.getElementById("kp-type").textContent = typeLabel;
   document.getElementById("kp-msrp").textContent = msrp != null ? formatKidsWon(msrp) : "-";
   document.getElementById("kp-support").textContent = support != null ? (support > 0 ? "-" + formatKidsWon(support) : formatKidsWon(support)) : "-";
+  const kpCarrierRow = document.getElementById("kp-carrier-row");
+  if (carrierSupport > 0) {
+    kpCarrierRow.style.display = "";
+    document.getElementById("kp-carrier").textContent = "-" + formatKidsWon(carrierSupport);
+  } else {
+    kpCarrierRow.style.display = "none";
+    document.getElementById("kp-carrier").textContent = "-";
+  }
   // 메인 시세표 상세 모달(openDetail)과 동일한 양식: 최종 기기값이 0원 이하면 "할부원금 0원 (초과 지원 N원)", 그 외에는 실제 기기값
   const finalPriceEl = document.getElementById("kp-final-price");
   const finalDescEl = document.getElementById("kp-final-desc");
