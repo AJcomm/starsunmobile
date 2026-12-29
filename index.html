@@ -29,75 +29,117 @@
     --muted: #b8c7dc;
     --hot: #ff7b7b;
   }
-  /* 🎄 크리스마스 테마 — 시그니처 네이비·골드 위의 가랜드 · 눈송이 · 배경 장식 · 산타 썰매 */
-  .xmas-garland {
+  /* 🎆 2027 해피뉴이어 테마 — 시그니처 네이비·골드 위의 샴페인 바 · 폭죽 · 컨페티 · 2027 장식 */
+  .ny-garland {
     height: 4px;
     width: 100%;
-    background: repeating-linear-gradient(90deg, #e03a3a 0 28px, #1e9b63 28px 56px, #f4dc62 56px 76px);
-    box-shadow: 0 0 12px rgba(244, 220, 98, 0.35);
+    background: linear-gradient(90deg, #b8860b 0%, #f4dc62 22%, #fff3b0 50%, #f4dc62 78%, #b8860b 100%);
+    background-size: 200% 100%;
+    animation: nyShimmer 6s linear infinite;
+    box-shadow: 0 0 14px rgba(244, 220, 98, 0.45);
     position: fixed; top: 0; left: 0; z-index: 60;
   }
-  .xmas-snow {
+  @keyframes nyShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .ny-confetti {
     position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden;
   }
-  .xmas-flake {
-    position: absolute; top: -18px;
-    color: rgba(255, 255, 255, 0.78);
-    text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
-    font-size: 13px;
-    animation: xmasFall linear infinite;
+  .ny-spark {
+    position: absolute; top: -20px;
+    color: rgba(244, 220, 98, 0.85);
+    text-shadow: 0 0 8px rgba(244, 220, 98, 0.45);
+    font-size: 12px;
+    animation: nyFall linear infinite;
   }
-  .xmas-flake.soft { color: rgba(196, 220, 255, 0.55); text-shadow: 0 0 6px rgba(196, 220, 255, 0.30); }
-  .xmas-flake.gold { color: rgba(244, 220, 98, 0.72); text-shadow: 0 0 6px rgba(244, 220, 98, 0.35); }
-  @keyframes xmasFall {
+  .ny-spark.champagne { color: rgba(255, 241, 198, 0.72); text-shadow: 0 0 6px rgba(255, 241, 198, 0.35); }
+  .ny-spark.silver { color: rgba(203, 220, 245, 0.60); text-shadow: 0 0 6px rgba(203, 220, 245, 0.30); }
+  .ny-spark.ribbon {
+    width: 6px; height: 11px; border-radius: 2px;
+    background: linear-gradient(135deg, #f4dc62, #d4a017);
+    box-shadow: 0 0 6px rgba(244, 220, 98, 0.35);
+    font-size: 0;
+  }
+  .ny-spark.ribbon.silver { background: linear-gradient(135deg, #e2e8f0, #94a3b8); box-shadow: 0 0 6px rgba(226, 232, 240, 0.3); }
+  @keyframes nyFall {
     0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-    15% { opacity: 0.9; }
-    85% { opacity: 0.85; }
-    100% { transform: translateY(100vh) rotate(220deg); opacity: 0; }
+    14% { opacity: 0.92; }
+    86% { opacity: 0.82; }
+    100% { transform: translateY(100vh) rotate(280deg); opacity: 0; }
   }
-  .xmas-bg-decor {
+  .ny-bg-decor {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 1;
     overflow: hidden;
   }
-  .xmas-deco {
+  .ny-badge-2027 {
     position: absolute;
-    opacity: 0.8;
+    top: 18px;
+    right: 18px;
+    text-align: right;
+    opacity: 0.9;
+    user-select: none;
+    animation: nyFloat 4.8s ease-in-out infinite;
+  }
+  .ny-badge-2027 .ny-year {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff3b0 0%, #f4dc62 48%, #d4a017 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(244, 220, 98, 0.35));
+  }
+  .ny-badge-2027 .ny-label {
+    display: block;
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: rgba(255, 243, 176, 0.78);
+    text-transform: uppercase;
+  }
+  .ny-firework {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    opacity: 0;
+    animation: nyBurst 5.2s ease-out infinite;
+  }
+  .ny-firework.fw-1 { top: 8%; left: 4%; width: 132px; height: 132px; animation-delay: 0s; }
+  .ny-firework.fw-2 { top: 18%; right: 8%; width: 108px; height: 108px; animation-delay: 1.9s; }
+  .ny-firework.fw-3 { bottom: 10%; left: 6%; width: 120px; height: 120px; animation-delay: 3.1s; }
+  .ny-firework.fw-4 { bottom: 14%; right: 5%; width: 140px; height: 140px; animation-delay: 4.2s; }
+  @keyframes nyBurst {
+    0% { transform: scale(0.18) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.72; }
+    55% { transform: scale(1) rotate(12deg); opacity: 0.45; }
+    100% { transform: scale(1.18) rotate(18deg); opacity: 0; }
+  }
+  @keyframes nyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .ny-deco-icon {
+    position: absolute;
+    opacity: 0.78;
     filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
     user-select: none;
+    animation: nyFloat 5.2s ease-in-out infinite;
   }
-  .xmas-deco.santa { top: 22px; right: 8px; font-size: 64px; opacity: 0.85; transform: rotate(8deg); animation: xmasBob 4.2s ease-in-out infinite; }
-  .xmas-deco.tree-l { bottom: 8px; left: 4px; font-size: 80px; opacity: 0.80; }
-  .xmas-deco.tree-r { bottom: 10px; right: 6px; font-size: 70px; opacity: 0.78; }
-  .xmas-deco.snowman { bottom: 10px; left: 74px; font-size: 54px; opacity: 0.82; }
-  .xmas-deco.gift-1 { bottom: 10px; right: 70px; font-size: 44px; opacity: 0.85; transform: rotate(-10deg); }
-  .xmas-deco.gift-2 { top: 28px; left: 10px; font-size: 46px; opacity: 0.78; transform: rotate(-12deg); }
-  @keyframes xmasBob {
-    0%, 100% { transform: translateY(0) rotate(8deg); }
-    50% { transform: translateY(-6px) rotate(4deg); }
-  }
+  .ny-deco-icon.popper-l { bottom: 14px; left: 14px; font-size: 46px; transform: rotate(-10deg); }
+  .ny-deco-icon.spark-r { bottom: 14px; right: 16px; font-size: 42px; animation-delay: 1.2s; }
   @media (max-width: 720px) {
-    .in-main .xmas-deco.santa, .in-main .xmas-deco.gift-2 { display: none; }
-  }
-  .xmas-sleigh {
-    position: absolute;
-    top: 28%;
-    right: -240px;
-    width: 190px;
-    height: 68px;
-    opacity: 0.95;
-    filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.45));
-    display: block;
-  }
-  .xmas-sleigh svg { width: 100%; height: 100%; display: block; }
-  @keyframes sleighGlide {
-    0% { transform: translateX(0) translateY(0) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); opacity: 0; }
-    8% { opacity: 0.9; }
-    50% { transform: translateX(-72vw) translateY(var(--sleigh-dy, -60px)) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); }
-    92% { opacity: 0.9; }
-    100% { transform: translateX(-148vw) translateY(var(--sleigh-dy2, -120px)) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); opacity: 0; }
+    .in-main .ny-badge-2027, .in-main .ny-deco-icon { display: none; }
+    .ny-badge-2027 { top: 14px; right: 12px; }
+    .ny-badge-2027 .ny-year { font-size: 20px; }
+    .ny-badge-2027 .ny-label { font-size: 8px; letter-spacing: 1.2px; }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -285,17 +327,6 @@
     flex-shrink: 0;
   }
   .hero-avatar-wrap { position: relative; display: inline-block; line-height: 0; }
-  .hero-santa-hat {
-    position: absolute;
-    top: -15px;
-    right: -13px;
-    width: 40px;
-    height: 36px;
-    transform: rotate(18deg);
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
-    pointer-events: none;
-    z-index: 3;
-  }
   .hero-avatar {
     width: 104px;
     height: 104px;
@@ -1062,74 +1093,74 @@
 </style>
 </head>
 <body>
-<div class="xmas-garland" aria-hidden="true"></div>
-<div class="xmas-bg-decor" aria-hidden="true">
-  <div class="xmas-sleigh" aria-hidden="true">
-    <svg viewBox="0 0 220 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Reins -->
-      <path d="M36 42 Q85 48 124 44" stroke="#b45309" stroke-width="1.6" stroke-dasharray="3 2"/>
-      <!-- Front Reindeer (facing left) -->
-      <g transform="translate(8, 22)">
-        <ellipse cx="26" cy="26" rx="13" ry="8" fill="#8b5a2b"/>
-        <path d="M18 32 L14 45 M22 33 L21 45 M31 33 L33 45 M35 32 L40 44" stroke="#6d431d" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="15" cy="18" rx="6.5" ry="5" fill="#8b5a2b"/>
-        <circle cx="9" cy="18" r="2.4" fill="#ef4444"/>
-        <path d="M16 13 L13 5 M13 8 L10 6 M18 13 L21 6" stroke="#5c3a1a" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="14" cy="17" r="1" fill="#111"/>
-      </g>
-      <!-- Second Reindeer (facing left) -->
-      <g transform="translate(52, 24)">
-        <ellipse cx="26" cy="26" rx="13" ry="8" fill="#9c6633"/>
-        <path d="M18 32 L14 45 M22 33 L21 45 M31 33 L33 45 M35 32 L40 44" stroke="#754922" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="15" cy="18" rx="6.5" ry="5" fill="#9c6633"/>
-        <circle cx="9" cy="18" r="2.2" fill="#ef4444"/>
-        <path d="M16 13 L13 5 M13 8 L10 6 M18 13 L21 6" stroke="#5c3a1a" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="14" cy="17" r="1" fill="#111"/>
-      </g>
-      <!-- Gift Sack behind Santa -->
-      <ellipse cx="176" cy="40" rx="14" ry="13" fill="#1e9b63"/>
-      <rect x="166" y="25" width="12" height="10" rx="2" fill="#f59e0b"/>
-      <path d="M172 25 V35 M166 30 H178" stroke="#e03a3a" stroke-width="1.8"/>
-      <!-- Full-body Santa sitting inside sleigh -->
-      <g transform="translate(132, 14)">
-        <!-- Red Coat Body -->
-        <path d="M10 24 C10 18, 28 18, 30 28 L30 40 H8 Z" fill="#dc2626"/>
-        <!-- White Trim & Belt -->
-        <rect x="8" y="32" width="22" height="3.5" fill="#1f2937"/>
-        <rect x="15" y="31.5" width="5" height="4.5" rx="0.8" fill="#fbbf24"/>
-        <!-- Arm holding reins -->
-        <path d="M12 25 L3 30" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="2" cy="30" r="2.6" fill="#ffffff"/>
-        <!-- Head & Beard -->
-        <circle cx="19" cy="15" r="7" fill="#fde68a"/>
-        <path d="M12 16 C12 24, 26 24, 26 16 Z" fill="#ffffff"/>
-        <circle cx="16.5" cy="14" r="1" fill="#111"/>
-        <!-- Santa Hat -->
-        <path d="M12 12 C14 3, 25 2, 30 9 L26 13 Z" fill="#dc2626"/>
-        <rect x="11" y="10" width="16" height="4" rx="2" fill="#ffffff"/>
-        <circle cx="30" cy="9" r="2.6" fill="#ffffff"/>
-      </g>
-      <!-- Sleigh Body & Runners -->
-      <path d="M116 44 C118 58, 128 62, 142 62 H186 C196 62, 202 52, 200 38 C193 38, 190 46, 182 46 H134 C126 46, 122 40, 116 44 Z" fill="#e03a3a" stroke="#f4dc62" stroke-width="2"/>
-      <path d="M108 66 C112 72, 120 72, 126 68 H194 C202 68, 206 64, 206 60" stroke="#f4dc62" stroke-width="3" stroke-linecap="round"/>
-      <path d="M136 62 V68 M176 62 V68" stroke="#f4dc62" stroke-width="2.5"/>
-    </svg>
+<div class="ny-garland" aria-hidden="true"></div>
+<div class="ny-bg-decor" aria-hidden="true">
+  <div class="ny-badge-2027" aria-hidden="true">
+    <span class="ny-year">2027</span>
+    <span class="ny-label">Happy New Year</span>
   </div>
-  <span class="xmas-deco santa">🎅</span>
-  <span class="xmas-deco gift-2">🎁</span>
-  <span class="xmas-deco tree-l">🎄</span>
-  <span class="xmas-deco snowman">⛄</span>
-  <span class="xmas-deco gift-1">🎁</span>
-  <span class="xmas-deco tree-r">🎄</span>
+  <svg class="ny-firework fw-1" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#f4dc62" stroke-width="2" stroke-linecap="round">
+      <line x1="60" y1="60" x2="60" y2="14"/><line x1="60" y1="60" x2="60" y2="106"/>
+      <line x1="60" y1="60" x2="14" y2="60"/><line x1="60" y1="60" x2="106" y2="60"/>
+      <line x1="60" y1="60" x2="27" y2="27"/><line x1="60" y1="60" x2="93" y2="93"/>
+      <line x1="60" y1="60" x2="93" y2="27"/><line x1="60" y1="60" x2="27" y2="93"/>
+    </g>
+    <g fill="#fff3b0">
+      <circle cx="60" cy="10" r="2.6"/><circle cx="60" cy="110" r="2.6"/>
+      <circle cx="10" cy="60" r="2.6"/><circle cx="110" cy="60" r="2.6"/>
+      <circle cx="24" cy="24" r="2.2"/><circle cx="96" cy="96" r="2.2"/>
+      <circle cx="96" cy="24" r="2.2"/><circle cx="24" cy="96" r="2.2"/>
+    </g>
+  </svg>
+  <svg class="ny-firework fw-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#fff3b0" stroke-width="1.8" stroke-linecap="round">
+      <line x1="60" y1="60" x2="60" y2="18"/><line x1="60" y1="60" x2="60" y2="102"/>
+      <line x1="60" y1="60" x2="18" y2="60"/><line x1="60" y1="60" x2="102" y2="60"/>
+      <line x1="60" y1="60" x2="31" y2="31"/><line x1="60" y1="60" x2="89" y2="89"/>
+      <line x1="60" y1="60" x2="89" y2="31"/><line x1="60" y1="60" x2="31" y2="89"/>
+    </g>
+    <g fill="#f4dc62">
+      <circle cx="60" cy="14" r="2.4"/><circle cx="60" cy="106" r="2.4"/>
+      <circle cx="14" cy="60" r="2.4"/><circle cx="106" cy="60" r="2.4"/>
+    </g>
+  </svg>
+  <svg class="ny-firework fw-3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#d9e6ff" stroke-width="1.8" stroke-linecap="round">
+      <line x1="60" y1="60" x2="60" y2="16"/><line x1="60" y1="60" x2="60" y2="104"/>
+      <line x1="60" y1="60" x2="16" y2="60"/><line x1="60" y1="60" x2="104" y2="60"/>
+      <line x1="60" y1="60" x2="29" y2="29"/><line x1="60" y1="60" x2="91" y2="91"/>
+      <line x1="60" y1="60" x2="91" y2="29"/><line x1="60" y1="60" x2="29" y2="91"/>
+    </g>
+    <g fill="#f4dc62">
+      <circle cx="60" cy="12" r="2.2"/><circle cx="60" cy="108" r="2.2"/>
+      <circle cx="12" cy="60" r="2.2"/><circle cx="108" cy="60" r="2.2"/>
+    </g>
+  </svg>
+  <svg class="ny-firework fw-4" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#f4dc62" stroke-width="2" stroke-linecap="round">
+      <line x1="60" y1="60" x2="60" y2="14"/><line x1="60" y1="60" x2="60" y2="106"/>
+      <line x1="60" y1="60" x2="14" y2="60"/><line x1="60" y1="60" x2="106" y2="60"/>
+      <line x1="60" y1="60" x2="27" y2="27"/><line x1="60" y1="60" x2="93" y2="93"/>
+      <line x1="60" y1="60" x2="93" y2="27"/><line x1="60" y1="60" x2="27" y2="93"/>
+    </g>
+    <g fill="#fff3b0">
+      <circle cx="60" cy="10" r="2.5"/><circle cx="60" cy="110" r="2.5"/>
+      <circle cx="10" cy="60" r="2.5"/><circle cx="110" cy="60" r="2.5"/>
+    </g>
+  </svg>
+  <span class="ny-deco-icon popper-l">🎉</span>
+  <span class="ny-deco-icon spark-r">✨</span>
 </div>
-<div class="xmas-snow" aria-hidden="true">
-  <span class="xmas-flake" style="left:6%;animation-duration:9s;animation-delay:0s;">❄</span>
-  <span class="xmas-flake soft" style="left:18%;animation-duration:12s;animation-delay:2s;">✦</span>
-  <span class="xmas-flake gold" style="left:31%;animation-duration:10s;animation-delay:1s;">❄</span>
-  <span class="xmas-flake soft" style="left:47%;animation-duration:11s;animation-delay:3.5s;">✦</span>
-  <span class="xmas-flake" style="left:62%;animation-duration:9.5s;animation-delay:0.8s;">❄</span>
-  <span class="xmas-flake gold" style="left:78%;animation-duration:13s;animation-delay:2.5s;">✦</span>
-  <span class="xmas-flake" style="left:90%;animation-duration:10.5s;animation-delay:1.7s;">❄</span>
+<div class="ny-confetti" aria-hidden="true">
+  <span class="ny-spark" style="left:6%;animation-duration:9s;animation-delay:0s;">✦</span>
+  <span class="ny-spark ribbon" style="left:16%;animation-duration:11.5s;animation-delay:1.8s;"></span>
+  <span class="ny-spark champagne" style="left:28%;animation-duration:10s;animation-delay:0.7s;">✧</span>
+  <span class="ny-spark ribbon silver" style="left:41%;animation-duration:12.5s;animation-delay:3.1s;"></span>
+  <span class="ny-spark" style="left:54%;animation-duration:9.5s;animation-delay:1.2s;">✦</span>
+  <span class="ny-spark ribbon" style="left:67%;animation-duration:11s;animation-delay:2.4s;"></span>
+  <span class="ny-spark silver" style="left:79%;animation-duration:13s;animation-delay:0.4s;">✧</span>
+  <span class="ny-spark champagne" style="left:90%;animation-duration:10.2s;animation-delay:2.9s;">✦</span>
 </div>
 
 <!-- 1. Intro -->
@@ -1145,12 +1176,6 @@
       </div>
       <div class="hero-right">
         <span class="hero-avatar-wrap">
-          <svg class="hero-santa-hat" viewBox="0 0 64 56" aria-hidden="true">
-            <path d="M12 40 C16 14, 38 6, 52 16 C44 19, 44 30, 48 40 Z" fill="#d92626"/>
-            <path d="M12 40 C18 22, 32 13, 44 14 C34 17, 29 27, 26 40 Z" fill="#ef4444"/>
-            <rect x="6" y="37" width="46" height="12" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
-            <circle cx="53" cy="18" r="6.5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
-          </svg>
           <img src="avatar.jpg" alt="별해모바일" class="hero-avatar">
         </span>
         <a class="btn-review" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank">실시간 후기 확인<span class="click-badge">CLICK!</span></a>
@@ -1812,28 +1837,7 @@ const tickerEl = document.getElementById("ticker-list");
   tickerEl.appendChild(div);
 });
 
-const sleighEl = document.querySelector(".xmas-sleigh");
-function startSleighFlight() {
-  if (!sleighEl) return;
-  sleighEl.style.animation = "none";
-  void sleighEl.offsetWidth;
-  const topPct = 12 + Math.floor(Math.random() * 64);
-  const endDy = Math.round(Math.random() * 440 - 220);
-  const midDy = Math.round(endDy * 0.5 + (Math.random() * 36 - 18));
-  const rotDeg = (-endDy / 14).toFixed(1) + "deg";
-  const scale = (0.78 + Math.random() * 0.38).toFixed(2);
-  const dur = (8.5 + Math.random() * 4.0).toFixed(1) + "s";
-  sleighEl.style.top = topPct + "%";
-  sleighEl.style.setProperty("--sleigh-dy", midDy + "px");
-  sleighEl.style.setProperty("--sleigh-dy2", endDy + "px");
-  sleighEl.style.setProperty("--sleigh-rot", rotDeg);
-  sleighEl.style.setProperty("--sleigh-scale", scale);
-  sleighEl.style.animation = `sleighGlide ${dur} linear 1 forwards`;
-}
-if (sleighEl) {
-  startSleighFlight();
-  sleighEl.addEventListener("animationend", startSleighFlight);
-}
+/* 2027 해피뉴이어 테마: 산타 썰매 비행 제거 */
 
 function goStep(name) {
   document.body.classList.toggle("in-main", name === "main");
